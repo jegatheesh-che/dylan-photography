@@ -194,12 +194,18 @@ html[data-header-hidden="true"] .locations-toolbar {
   border-radius: 50%;
   width: 24px;
   height: 24px;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out);
+}
+
+.locations-search-clear svg {
+  width: 12px;
+  height: 12px;
+  display: block;
 }
 
 .locations-search-clear[hidden] {
@@ -348,10 +354,13 @@ html[data-header-hidden="true"] .locations-toolbar {
 }
 
 .map-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--bg-primary);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
-  padding: 0.45rem 1.15rem;
+  padding: 0.45rem 1.05rem;
   font-family: var(--ff-sans);
   font-size: 0.72rem;
   font-weight: 600;

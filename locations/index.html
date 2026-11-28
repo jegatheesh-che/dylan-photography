@@ -32,8 +32,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
   <link rel="stylesheet" href="../assets/css/theme.css?v=53">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=56">
-  <link rel="stylesheet" href="../assets/css/locations.css?v=53">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=62">
+  <link rel="stylesheet" href="../assets/css/locations.css?v=61">
 
   <!-- Leaflet (OpenStreetMap interactive map) -->
   <link rel="preconnect" href="https://unpkg.com">
@@ -139,7 +139,7 @@
           <div class="locations-search-box">
             <svg class="locations-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="search" id="location-search" class="locations-search-input" placeholder="Search venue, city, or style..." aria-label="Search locations">
-            <button type="button" id="location-search-clear" class="locations-search-clear" aria-label="Clear search" hidden>&times;</button>
+            <button type="button" id="location-search-clear" class="locations-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
           <button type="button" id="map-toggle" class="map-toggle-btn" aria-label="Toggle interactive map view">
             <span class="map-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
@@ -172,7 +172,7 @@
             <h3 class="locations-map-title">Interactive Photography Map</h3>
             <p class="locations-map-subtitle">Click any marker to preview the venue photo and get directions.</p>
           </div>
-          <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close Map">&times; Close Map</button>
+          <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close Map"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Close Map</span></button>
         </div>
         <div id="locations-map" role="application" aria-label="Interactive map of Toronto &amp; GTA shooting locations"></div>
         <div class="locations-map__legend" aria-hidden="true">
@@ -446,13 +446,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/footer-parallax.js?v=53" defer></script>
-  <script src="../assets/js/nav.js?v=53" defer></script>
+  <script src="../assets/js/nav.js?v=62" defer></script>
   <script src="../assets/js/luxury-motion.js?v=53" defer></script>
 
   <!-- Leaflet map CDN -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
           crossorigin="" defer></script>
-  <script src="../assets/js/locations.js?v=56" defer></script>
+  <script src="../assets/js/locations.js?v=61" defer></script>
 </body>
 </html>

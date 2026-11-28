@@ -354,19 +354,34 @@
   right: var(--space-md);
   width: 44px;
   height: 44px;
-  display: grid;
-  place-items: center;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(20, 28, 46, 0.72);
   color: var(--ink-on-dark);
   border: 1px solid rgba(229, 198, 144, 0.45);
   border-radius: 50%;
-  font-size: 22px;
-  line-height: 1;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out);
   z-index: 120;
+}
+
+.film-lightbox__close svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .film-lightbox__close {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .film-lightbox__close:hover {

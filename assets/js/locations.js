@@ -288,7 +288,7 @@
       dom.mapWrap.removeAttribute('hidden');
       if (dom.mapToggle) {
         dom.mapToggle.innerHTML = `
-          <span class="map-toggle-icon" aria-hidden="true">&times;</span>
+          <span class="map-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
           <span class="map-toggle-text">Close Map</span>
         `;
         dom.mapToggle.classList.add('is-active');
