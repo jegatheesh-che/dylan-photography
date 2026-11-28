@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>E-Shoot &amp; Wedding Locations Directory — Dylan Photography</title>
+  <meta name="description" content="A curated client guide to the most beautiful engagement shoot (E-Shoot) and wedding photography locations across Toronto and the GTA. Handcrafted by Dylan Photography.">
+  <meta name="theme-color" content="#141d30">
+
+  <!-- Canonical & social preview -->
+  <link rel="canonical" href="https://digitalfusionpro.com/locations/">
+  <meta property="og:site_name" content="Dylan Photography">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://digitalfusionpro.com/locations/">
+  <meta property="og:title" content="E-Shoot &amp; Wedding Locations Directory — Dylan Photography">
+  <meta property="og:description" content="A curated client guide to the most beautiful engagement shoot and wedding photography locations across Toronto and the GTA.">
+  <meta property="og:image" content="../assets/og/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="E-Shoot &amp; Wedding Locations Directory — Dylan Photography">
+  <meta name="twitter:description" content="A curated client guide to wedding &amp; engagement photography locations in Toronto.">
+  <meta name="twitter:image" content="../assets/og/twitter-image.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/theme.css?v=53">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=56">
+  <link rel="stylesheet" href="../assets/css/locations.css?v=53">
+
+  <!-- Leaflet (OpenStreetMap interactive map) -->
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- =====================================================================
+       Luxury 3-Column Split Header (Inspired by Alfaaz Photography)
+       ===================================================================== -->
+    <header class="site-header" role="banner">
+    <div class="site-header__container">
+
+      <!-- Left Navigation -->
+      <nav class="site-header__nav site-header__nav--left" aria-label="Primary Navigation Left">
+        <a href="../galleries/" class="nav-link">Portfolio</a>
+        <a href="../process/" class="nav-link">Process</a>
+        <a href="../locations/" class="nav-link nav-link--active" aria-current="page">Locations</a>
+      </nav>
+
+      <!-- Center Brand Logo -->
+      <a href="../" class="site-header__logo" aria-label="Dylan Photography — Home">
+        <img src="../assets/img/logo.webp" alt="Dylan Photography" class="site-header__logo-img">
+      </a>
+
+      <!-- Right Navigation -->
+      <nav class="site-header__nav site-header__nav--right" aria-label="Primary Navigation Right">
+        <a href="../about/" class="nav-link">About</a>
+        <a href="../reviews/" class="nav-link">Reviews</a>
+        <a href="../faq/" class="nav-link">FAQ</a>
+        <a href="../contact/" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Drawer Navigation -->
+  <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
+    <nav aria-label="Mobile primary">
+            <ul class="mobile-menu__list">
+        <li><a href="../galleries/" class="mobile-menu__link">Portfolio</a></li>
+        <li><a href="../process/" class="mobile-menu__link">Process</a></li>
+        <li><a href="../locations/" class="mobile-menu__link" aria-current="page">Locations</a></li>
+        <li><a href="../about/" class="mobile-menu__link">About</a></li>
+        <li><a href="../reviews/" class="mobile-menu__link">Reviews</a></li>
+        <li><a href="../faq/" class="mobile-menu__link">FAQ</a></li>
+        <li><a href="../contact/" class="mobile-menu__link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="mailto:gta.dpstudios@gmail.com">gta.dpstudios@gmail.com</a>
+      <a href="tel:+16474076634">+1 (647) 407-6634</a>
+    </div>
+  </div>
+
+  <main id="main" class="page">
+
+    <!-- Hero Header -->
+    <section class="locations-hero container container--narrow">
+      <span class="locations-hero__eyebrow">Curated Shoot Guide &bull; Toronto &amp; GTA</span>
+      <h1>E-Shoot &amp; Wedding <em>Locations</em></h1>
+      <p class="lede">
+        Explore 102 handpicked Toronto &amp; GTA photography spots — filter by style, search by name or area, or preview every location on the interactive map.
+      </p>
+    </section>
+
+    <!-- Sticky Filter & Search Toolbar -->
+    <div class="locations-toolbar" role="region" aria-label="Location Filters and Search">
+      <div class="container locations-toolbar__inner">
+        
+        <!-- Category Filter Tabs -->
+        <div class="locations-filters" role="tablist" aria-label="Filter locations by setting">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            <span>All</span>
+            <span class="filter-count">(102)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="indoor" role="tab" aria-selected="false">
+            <span>Indoor</span>
+            <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="both" role="tab" aria-selected="false">
+            <span>Indoor &amp; Outdoor</span>
+            <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="outdoor" role="tab" aria-selected="false">
+            <span>Outdoor</span>
+            <span class="filter-count"></span>
+          </button>
+        </div>
+
+        <!-- Search Bar & Map Toggle -->
+        <div class="locations-search-wrap">
+          <div class="locations-search-box">
+            <svg class="locations-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="location-search" class="locations-search-input" placeholder="Search venue, city, or style..." aria-label="Search locations">
+            <button type="button" id="location-search-clear" class="locations-search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <button type="button" id="map-toggle" class="map-toggle-btn" aria-label="Toggle interactive map view">
+            <span class="map-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
+            <span class="map-toggle-text">Explore On Map</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Quick Search Suggestions Chips -->
+      <div class="container locations-chips-container">
+        <span class="locations-chips-label">Popular:</span>
+        <div class="locations-chips" id="locations-chips">
+          <button type="button" class="chip-btn" data-query="Casa Loma">Casa Loma</button>
+          <button type="button" class="chip-btn" data-query="Distillery">Distillery District</button>
+          <button type="button" class="chip-btn" data-query="Mint Room">Mint Room</button>
+          <button type="button" class="chip-btn" data-query="Scarborough Bluffs">Scarborough Bluffs</button>
+          <button type="button" class="chip-btn" data-query="Brick Works">Brick Works</button>
+          <button type="button" class="chip-btn" data-query="High Park">High Park</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- Interactive Leaflet Map (Collapsible) -->
+      <section id="locations-map-wrap" class="locations-map-wrap" hidden aria-label="Interactive map of all locations">
+        <div class="locations-map-header">
+          <div>
+            <h3 class="locations-map-title">Interactive Photography Map</h3>
+            <p class="locations-map-subtitle">Click any marker to preview the venue photo and get directions.</p>
+          </div>
+          <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close Map">&times; Close Map</button>
+        </div>
+        <div id="locations-map" role="application" aria-label="Interactive map of Toronto &amp; GTA shooting locations"></div>
+        <div class="locations-map__legend" aria-hidden="true">
+          <span><span class="locations-map__swatch locations-map__swatch--indoor"></span>Indoor Lofts</span>
+          <span><span class="locations-map__swatch locations-map__swatch--both"></span>Indoor &amp; Outdoor</span>
+          <span><span class="locations-map__swatch locations-map__swatch--outdoor"></span>Outdoor Parks</span>
+        </div>
+      </section>
+
+      <!-- Visual Cards Section (Immediately Visible Below Controls) -->
+      <section class="locations-cards-section" id="venues-grid-section" aria-label="Location Venue Cards">
+        <div class="locations-grid-header">
+          <div>
+            <h2 class="locations-grid-title">Curated Shooting Locations</h2>
+            <p class="locations-grid-sub">Handpicked by Dylan for flattering natural light and timeless portraits.</p>
+          </div>
+          <div class="locations-grid-meta">
+            <span id="locations-count-badge" class="locations-count-badge">Loading venues…</span>
+            <button type="button" id="locations-inline-reset" class="locations-inline-reset" hidden>Clear Filter</button>
+          </div>
+        </div>
+
+        <div id="locations-root"></div>
+        <p class="locations-status" id="locations-status" role="status">Loading curated shooting locations…</p>
+
+        <!-- Pagination / Load More Bar -->
+        <div class="locations-pagination-wrap" id="locations-pagination" hidden>
+          <div class="pagination-progress">
+            <div class="pagination-progress-bar" id="pagination-progress-bar" style="width: 18%;"></div>
+          </div>
+          <p class="pagination-status" id="pagination-status">Showing 18 of 102 locations</p>
+          <div class="pagination-actions">
+            <button type="button" id="load-more-btn" class="pagination-btn pagination-btn--primary">
+              <span>Show 18 More Venues</span>
+              <span class="pagination-btn-arrow">&darr;</span>
+            </button>
+            <button type="button" id="show-all-btn" class="pagination-btn pagination-btn--secondary">
+              <span>Show All 102 Venues</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Column Quick Venue Index (Collapsible Reference List Below Photo Grid) -->
+      <section class="cf-directory-section" aria-label="Quick Venue Directory">
+        <div class="cf-directory-header">
+          <div class="cf-directory-header-content">
+            <span class="cf-directory-eyebrow">Complete Index</span>
+            <h2 class="cf-directory-title">Quick A–Z Venue List</h2>
+            <p class="cf-directory-subtitle">Click any location name to jump directly to its photo card and details.</p>
+          </div>
+          <button type="button" id="cf-directory-toggle" class="cf-directory-toggle-btn" aria-expanded="false" aria-controls="cf-directory-grid">
+            <span id="cf-toggle-label">View Full A–Z Index (102 Venues)</span>
+            <span class="cf-toggle-arrow" aria-hidden="true">▼</span>
+          </button>
+        </div>
+
+        <div class="cf-directory-grid is-collapsed" id="cf-directory-grid">
+          <!-- Column 1: Indoor -->
+          <div class="cf-dir-col">
+            <h3 class="cf-dir-col__title">
+              <span>Indoor Venues</span>
+              <span id="dir-indoor-count" class="cf-dir-col__count">0</span>
+            </h3>
+            <ul id="dir-indoor-list" class="cf-dir-list" aria-label="Indoor locations list"></ul>
+          </div>
+
+          <!-- Column 2: Indoor & Outdoor -->
+          <div class="cf-dir-col">
+            <h3 class="cf-dir-col__title">
+              <span>Indoor &amp; Outdoor</span>
+              <span id="dir-both-count" class="cf-dir-col__count">0</span>
+            </h3>
+            <ul id="dir-both-list" class="cf-dir-list" aria-label="Indoor and outdoor locations list"></ul>
+          </div>
+
+          <!-- Column 3: Outdoor -->
+          <div class="cf-dir-col">
+            <h3 class="cf-dir-col__title">
+              <span>Outdoor Sanctuaries</span>
+              <span id="dir-outdoor-count" class="cf-dir-col__count">0</span>
+            </h3>
+            <ul id="dir-outdoor-list" class="cf-dir-list" aria-label="Outdoor locations list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client E-Shoot Planning Guide & FAQ -->
+      <section class="locations-guide-section" aria-label="Engagement Shoot Planning Guide">
+        <div class="guide-box">
+          <div class="guide-header">
+            <span class="cf-directory-eyebrow">Client Advice</span>
+            <h2 class="guide-title">How We Plan Your Engagement Shoot</h2>
+            <p class="lede" style="font-size: 0.95rem;">
+              Planning an engagement session is an intimate collaboration. Here is how Dylan Photography guides every couple to ensure effortless, stress-free portraits.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-card">
+              <div class="guide-card__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <h3 class="guide-card__title">Permits &amp; Paperwork</h3>
+              <p class="guide-card__desc">
+                Many iconic Toronto heritage sites and conservatories require commercial photography permits (typically $150–$400). Dylan assists you with permit applications, booking windows, and timing.
+              </p>
+            </div>
+
+            <div class="guide-card">
+              <div class="guide-card__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+              </div>
+              <h3 class="guide-card__title">Golden Hour Timing</h3>
+              <p class="guide-card__desc">
+                Outdoor sessions are specifically scheduled 90 minutes before sunset to capture that romantic, cinematic amber glow. Indoor lofts are planned for soft, diffused mid-day natural light.
+              </p>
+            </div>
+
+            <div class="guide-card">
+              <div class="guide-card__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"></path></svg>
+              </div>
+              <h3 class="guide-card__title">Rain-Safe Contingencies</h3>
+              <p class="guide-card__desc">
+                Ontario weather can be unpredictable. For every outdoor booking, we either coordinate a rain-safe indoor studio backup (like Mint Room or Preto Loft) or reschedule without penalty.
+              </p>
+            </div>
+
+            <div class="guide-card">
+              <div class="guide-card__icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </div>
+              <h3 class="guide-card__title">Wardrobe &amp; Styling</h3>
+              <p class="guide-card__desc">
+                We recommend two contrasting outfits: one formal editorial look (evening gown or tailored suit) followed by a relaxed, movement-friendly attire that complements your venue's color palette.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Footer CTA Strip -->
+      <section class="locations-cta-strip">
+        <h2>Have a Dream Location in Mind?</h2>
+        <p>
+          Whether you want to climb the cliffs of Dundas Peak, stroll the cobblestones of the Distillery District, or rent a private Parisian loft, let’s design your unforgettable shoot.
+        </p>
+        <a href="../contact/" class="locations-cta-btn">
+          <span>Start a Conversation</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       Curved Parallax Luxury Footer (Exact Match to Reference Design)
+       ===================================================================== -->
+  <footer class="site-footer" role="contentinfo" id="site-footer">
+    
+    <!-- Upper Newsletter & Organic Parallax Section -->
+    <div class="footer-newsletter-section">
+      <!-- Parallax background floating organic shapes/ribbons -->
+      <div class="footer-parallax-bg" aria-hidden="true">
+        <svg class="footer-ribbon footer-ribbon--1" viewBox="0 0 1440 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-100,280 C240,60 520,580 940,240 C1180,60 1340,320 1560,180" stroke="rgba(255, 255, 255, 0.16)" stroke-width="150" stroke-linecap="round"/>
+        </svg>
+        <svg class="footer-ribbon footer-ribbon--2" viewBox="0 0 1440 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-80,600 C320,240 700,640 1080,360 C1280,180 1420,440 1600,280" stroke="rgba(255, 255, 255, 0.11)" stroke-width="120" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="footer-newsletter__content">
+                <span class="footer-newsletter__eyebrow">DIRECT INQUIRY &bull; WHATSAPP</span>
+        <h2 class="footer-newsletter__title">Let's Capture Your Moments!<br>Book Your Photography Session</h2>
+        
+        <form class="footer-newsletter__form footer-whatsapp__form" onsubmit="handleFooterWhatsApp(event, this);">
+          <div class="footer-newsletter__pill-group">
+            <input type="text" class="footer-newsletter__input footer-whatsapp__input" placeholder="Type your wedding date or message..." aria-label="Message or details for Dylan">
+            <button type="submit" class="footer-newsletter__submit footer-newsletter__submit--whatsapp" aria-label="Book on WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 17.84c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.04 8.04 0 0 1-1.23-4.27c0-4.44 3.62-8.06 8.06-8.06 2.15 0 4.18.84 5.7 2.36 1.52 1.52 2.36 3.55 2.36 5.7 0 4.45-3.62 8.07-8.06 8.07zm4.42-6.04c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.09.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+              <span>Book via WhatsApp</span>
+            </button>
+          </div>
+          <p class="footer-whatsapp__subnote">Direct chat with Dylan &bull; Typical reply within minutes</p>
+        </form>
+      </div>
+
+      <!-- Smooth Concave Curved Transition Divider -->
+      <div class="footer-curve-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#0d1424">
+          <path d="M0,120 C420,20 1020,20 1440,120 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Lower Footer (Dark 4-Column Layout) -->
+    <div class="footer-main-section">
+      <div class="footer-main__container">
+        
+        <div class="footer-grid">
+          <!-- Column 1: Brand & Identity -->
+          <div class="footer-col footer-col--brand">
+            <h3 class="footer-brand__name">
+              <a href="../" aria-label="Dylan Photography Home">
+                <img src="../assets/img/logo-white.webp" alt="Dylan Photography" class="footer-brand__logo-img">
+              </a>
+            </h3>
+          </div>
+
+          <!-- Column 2: Address & Studio Details -->
+          <div class="footer-col footer-col--address">
+            <span class="footer-col__label">ADDRESS</span>
+            <p class="footer-info-text">
+              25 Bamburgh Cir<br>
+              Scarborough, ON M1W 3W2
+            </p>
+
+            <span class="footer-col__label footer-col__label--spaced">PHONE</span>
+            <p class="footer-info-text">
+              <a href="tel:+16474076634">+1 (647) 407-6634</a>
+            </p>
+
+            <span class="footer-col__label footer-col__label--spaced">EMAIL</span>
+            <p class="footer-info-text">
+              <a href="mailto:gta.dpstudios@gmail.com">gta.dpstudios@gmail.com</a>
+            </p>
+          </div>
+
+          <!-- Column 3: Services / Programs -->
+          <div class="footer-col footer-col--services">
+            <span class="footer-col__label">SERVICES</span>
+            <ul class="footer-nav-list">
+              <li><a href="../galleries/">Wedding Photography</a></li>
+              <li><a href="../galleries/">Cultural &amp; Vedic</a></li>
+              <li><a href="../galleries/">Engagement Shoots</a></li>
+              <li><a href="../contact/">Destination Weddings</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Quick Links -->
+          <div class="footer-col footer-col--links">
+            <span class="footer-col__label">QUICK LINKS</span>
+            <ul class="footer-nav-list">
+              <li><a href="../galleries/">Portfolio</a></li>
+              <li><a href="../process/">Process</a></li>
+              <li><a href="../about/">About</a></li>
+              <li><a href="../reviews/">Reviews</a></li>
+              <li><a href="../locations/">Locations</a></li>
+              <li><a href="../contact/">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright & Credits -->
+        <div class="footer-bottom-bar">
+          <p class="footer-copyright">
+            Dylan Photography &bull; Toronto &amp; Worldwide. Preserving life's most profound milestones.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </footer>
+
+  <script src="../assets/js/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/footer-parallax.js?v=53" defer></script>
+  <script src="../assets/js/nav.js?v=53" defer></script>
+  <script src="../assets/js/luxury-motion.js?v=53" defer></script>
+
+  <!-- Leaflet map CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin="" defer></script>
+  <script src="../assets/js/locations.js?v=56" defer></script>
+</body>
+</html>

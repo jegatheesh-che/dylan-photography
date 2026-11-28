@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Dylan Photography — Unified Luxury Design System & Tokens
+   Brand Identity:
+   - Midnight Navy / Ink: #141c2e & #1f2a44
+   - Crisp White & Editorial Ivory: #ffffff & #faf8f4
+   - Champagne Gold (on Dark): #e5c690 / #f2e0be
+   - Burnished Antique Gold (WCAG AA on Light): #966f2b
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Safira March';
+  src: url('../fonts/safira-march.woff') format('woff'),
+       url('../fonts/safira-march.ttf') format('truetype');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Modern Silk & Obsidian Surfaces */
+  --bg-primary: #ffffff;
+  --bg-ivory: #fbfaf8;
+  --bg-cream: #f6f4ef;
+  --bg-stone: #efece5;
+  --bg-secondary: #f5f7fa;
+  --bg-dark: #141b2d;
+  --bg-ink: #0f1523;
+  --bg-abyss: #080c15;
+  --bg-gold-subtle: rgba(207, 163, 90, 0.12);
+
+  /* Ink & Text Hierarchy (Crisp WCAG AA+) */
+  --ink-primary: #111622;
+  --ink-navy: #182136;
+  --ink-muted: #3f4a5f;
+  --ink-subtle: #566277;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.84);
+
+  /* Radiant Brushed Champagne Gold System */
+  --gold-ink: #946922;          /* Crisp burnished gold (>= 4.6:1 on light surfaces) */
+  --gold-dark: #946922;         /* Alias for backwards compatibility */
+  --gold-mid: #cfa35a;          /* Satin gold for hairline strokes & icons */
+  --gold: #eed59e;              /* Luminous silk champagne */
+  --gold-bright: #faedc9;       /* Warm champagne highlight */
+  --gold-light: #fcf6e8;        /* Pale silk tint */
+
+  /* Unified Surface & CTA Gradients */
+  --grad-obsidian: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-ink) 100%);
+  --grad-gold: linear-gradient(135deg, #f8e8c3 0%, #e4be73 100%);
+  --grad-gold-hover: linear-gradient(135deg, #fbf0d3 0%, #edd08c 100%);
+
+  --accent: var(--gold-ink);
+  --accent-dark: var(--bg-ink);
+  --accent-soft: var(--gold);
+  --navy: var(--bg-dark);
+  --navy-deep: var(--bg-ink);
+  --navy-light: #27334e;
+
+  /* Concierge Emerald Accent */
+  --emerald-deep: #10372b;
+  --emerald-abyss: #0a251d;
+  --emerald-hover: #154738;
+
+  /* Hairline Borders */
+  --border-subtle: rgba(17, 22, 34, 0.07);
+  --border-medium: rgba(17, 22, 34, 0.13);
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+  --border-gold: rgba(196, 164, 104, 0.34);
+
+  /* Typography Roles */
+  --ff-display: "Safira March", "Bodoni Moda", "Playfair Display", Georgia, serif;
+  --ff-serif: "Safira March", "Bodoni Moda", "Didot", "Bodoni MT", "Playfair Display", Georgia, serif;
+  --ff-editorial: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  --ff-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --ff-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid Type Scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.05rem, 0.9vw + 0.85rem, 1.2rem);
+  --fs-lg: clamp(1.2rem, 1.3vw + 0.95rem, 1.6rem);
+  --fs-xl: clamp(1.65rem, 2.2vw + 1rem, 2.55rem);
+  --fs-2xl: clamp(2.15rem, 3.6vw + 1rem, 3.75rem);
+  --fs-hero: clamp(2.55rem, 5.4vw + 0.8rem, 5.75rem);
+
+  /* Spacing Rhythm */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 5.5rem;
+  --space-3xl: 8rem;
+
+  /* Surface Geometry & Elevation */
+  --radius-sharp: 10px;
+  --radius-card: 14px;
+  --radius-editorial: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 10px 30px -10px rgba(15, 21, 35, 0.06);
+  --shadow-editorial: 0 24px 56px -14px rgba(15, 21, 35, 0.12);
+  --shadow-dark: 0 26px 60px -14px rgba(6, 10, 20, 0.45);
+
+  /* Layout */
+  --max-w: 1440px;
+  --max-w-text: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+  --header-h: 74px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 240ms;
+  --dur-med: 420ms;
+  --dur-slow: 760ms;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+/* Lenis Smooth Scroll Engine Rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg-primary);
+  color: var(--ink-primary);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink-primary);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+ul, ol { list-style: none; padding: 0; }
+
+/* ==========================================================================
+   Typography System
+   ========================================================================== */
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--ff-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+h1 { font-size: var(--fs-hero); font-weight: 400; font-variation-settings: "opsz" 96; }
+h2 { font-size: var(--fs-2xl); font-weight: 400; font-variation-settings: "opsz" 72; }
+h3 { font-size: var(--fs-xl); font-weight: 400; font-variation-settings: "opsz" 48; }
+h4 { font-size: var(--fs-lg); font-weight: 500; font-variation-settings: "opsz" 36; }
+h5 { font-size: var(--fs-md); font-weight: 600; }
+
+p {
+  font-size: var(--fs-base);
+  line-height: 1.72;
+  color: var(--ink-primary);
+}
+
+.eyebrow {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.lede {
+  font-family: var(--ff-editorial);
+  font-size: clamp(1.15rem, 1.35vw + 0.65rem, 1.45rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--ink-muted);
+  max-width: var(--max-w-text);
+}
+
+.serif { font-family: var(--ff-serif); }
+.editorial { font-family: var(--ff-editorial); }
+.italic { font-style: italic; }
+
+/* ==========================================================================
+   Utilities & Layout Scaffolding
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: 960px;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+@media (min-width: 1024px) {
+  .section { padding-block: var(--space-3xl); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--gutter);
+  background: var(--bg-ink);
+  color: var(--ink-on-dark);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sharp);
+  z-index: 200;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus { top: var(--space-xs); }
+
+/* ==========================================================================
+   Unified Luxury Button Grammar
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--ff-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.95rem 2.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--primary {
+  background: var(--grad-obsidian);
+  color: var(--ink-on-dark);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-soft);
+}
+.btn--primary:hover {
+  background: var(--grad-gold);
+  color: var(--bg-ink);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -8px rgba(15, 21, 35, 0.24);
+}
+
+.btn--gold {
+  background: var(--grad-gold);
+  color: var(--bg-ink);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 28px -8px rgba(148, 105, 34, 0.3);
+}
+.btn--gold:hover {
+  background: var(--grad-gold-hover);
+  color: var(--bg-ink);
+  border-color: rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -8px rgba(238, 213, 158, 0.55);
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--bg-ink);
+  border-color: var(--border-medium);
+  backdrop-filter: blur(8px);
+}
+.btn--ghost:hover {
+  background: var(--grad-obsidian);
+  color: var(--ink-on-dark);
+  border-color: var(--bg-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-on-dark);
+  border-color: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+}
+.btn--ghost-light:hover {
+  background: var(--grad-gold);
+  color: var(--bg-ink);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.link-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+/* ==========================================================================
+   iOS-Style Sliding Segmented Pill Controls (Locations, Reviews, Portfolio)
+   ========================================================================== */
+.locations-filters,
+.reviews-chips,
+.portfolio-filter-bar {
+  position: relative;
+  isolation: isolate;
+}
+
+.segmented-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: var(--grad-obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px -4px rgba(15, 21, 35, 0.34);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+  transform-origin: center center;
+}
+
+.has-sliding-thumb .filter-btn,
+.has-sliding-thumb .review-chip,
+.has-sliding-thumb .portfolio-filter-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transition: color 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+              transform 0.16s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.has-sliding-thumb .filter-btn:active,
+.has-sliding-thumb .review-chip:active,
+.has-sliding-thumb .portfolio-filter-btn:active {
+  transform: scale(0.95);
+}
+
+.has-sliding-thumb .filter-btn:not(.is-active):hover,
+.has-sliding-thumb .review-chip:not(.is-active):hover,
+.has-sliding-thumb .portfolio-filter-btn:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.52) !important;
+}
+
+.has-sliding-thumb .filter-btn.is-active .filter-count {
+  color: var(--gold);
+  opacity: 1;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: scaleX(1);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.link-underline:hover::after {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: underlineReveal var(--dur-med) var(--ease-out) forwards;
+  animation-delay: var(--dur-med);
+}
+
+@keyframes underlineReveal {
+  from { transform: scaleX(0); transform-origin: left center; }
+  to { transform: scaleX(1); transform-origin: left center; }
+}
+
+/* ==========================================================================
+   Scroll Reveal Choreography
+   ========================================================================== */
+
+.fade-in, .fade-move {
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+}
+
+.fade-move { transform: translateY(22px); }
+
+.fade-in.is-visible,
+.fade-move.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Accessibility Focus State
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--gold-mid);
+  outline-offset: 3px;
+}

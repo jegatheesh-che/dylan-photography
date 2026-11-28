@@ -1,0 +1,562 @@
+/* ==========================================================================
+   Dylan Photography — Editorial About Page Styles
+   Unified with Luxury Design Tokens (Midnight Navy, Ivory, Warm Stone, Burnished Gold)
+   ========================================================================== */
+
+body.about-page-body {
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+}
+
+.about-page-main {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. Hero Editorial Section
+   ========================================================================== */
+
+.about-hero-editorial {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 5vw, 4rem));
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--bg-primary);
+}
+
+.about-hero-editorial__container {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-editorial__visual {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-editorial__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82%;
+  height: 88%;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-gold);
+  z-index: 1;
+  border-radius: var(--radius-card);
+}
+
+.hero-editorial__photo-back {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  width: 52%;
+  aspect-ratio: 3 / 4;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-editorial__photo-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08);
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.hero-editorial__photo-front {
+  position: absolute;
+  bottom: 2%;
+  right: 6%;
+  width: 58%;
+  aspect-ratio: 3 / 4;
+  z-index: 3;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial);
+  border: 7px solid var(--bg-primary);
+}
+
+.hero-editorial__photo-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.hero-editorial__visual:hover .hero-editorial__photo-front img,
+.hero-editorial__visual:hover .hero-editorial__photo-back img {
+  transform: scale(1.03);
+}
+
+.hero-editorial__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1rem;
+}
+
+.hero-editorial__title {
+  font-family: var(--ff-serif);
+  font-variation-settings: "opsz" 96;
+  font-size: clamp(2.8rem, 4.8vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-editorial__subtitle {
+  font-family: var(--ff-editorial);
+  font-size: clamp(1.25rem, 1.8vw, 1.52rem);
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 32ch;
+}
+
+/* ==========================================================================
+   2. Bio / Narrative Section
+   ========================================================================== */
+
+.about-narrative {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--bg-primary);
+}
+
+.about-narrative__container {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+  align-items: center;
+}
+
+.about-narrative__text {
+  font-family: var(--ff-sans);
+  font-size: 0.96rem;
+  line-height: 1.88;
+  color: var(--ink-muted);
+}
+
+.about-narrative__text p {
+  color: var(--ink-muted);
+}
+
+.about-narrative__text p + p {
+  margin-top: 1.4rem;
+}
+
+.about-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 2.25rem;
+  padding: 0.95rem 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-obsidian);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--ff-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.about-cta-link:hover {
+  background: var(--grad-gold);
+  color: var(--bg-ink);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-editorial);
+}
+
+.about-narrative__photo {
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.about-narrative__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.about-narrative__photo:hover img {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   3. "Why Film & Unposed Artistry?"
+   ========================================================================== */
+
+.about-why-film {
+  background-color: var(--bg-ivory);
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
+}
+
+.about-why-film__container {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(3rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.why-film__visual {
+  position: relative;
+  width: 100%;
+  height: 440px;
+}
+
+.polaroid-card {
+  position: absolute;
+  background-color: var(--bg-primary);
+  padding: 12px 12px 42px 12px;
+  box-shadow: var(--shadow-editorial);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+}
+
+.polaroid-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.polaroid-card--1 { top: 2%; left: 6%; width: 60%; transform: rotate(-6deg); z-index: 1; }
+.polaroid-card--2 { bottom: 4%; right: 6%; width: 58%; transform: rotate(5deg); z-index: 2; }
+.polaroid-card--3 { top: 18%; left: 22%; width: 56%; transform: rotate(-1deg); z-index: 3; }
+
+.why-film__visual:hover .polaroid-card--1 { transform: rotate(-8deg) translateY(-4px); }
+.why-film__visual:hover .polaroid-card--2 { transform: rotate(6deg) translateY(-4px); }
+.why-film__visual:hover .polaroid-card--3 {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 52px rgba(20, 28, 46, 0.22);
+}
+
+.why-film__content {
+  border-left: 1px solid var(--border-gold);
+  padding-left: clamp(2rem, 4vw, 4rem);
+}
+
+.why-film__title {
+  font-family: var(--ff-editorial);
+  font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-primary);
+  line-height: 1.18;
+  margin-bottom: 1.5rem;
+}
+
+.why-film__body {
+  font-family: var(--ff-sans);
+  font-size: 0.94rem;
+  line-height: 1.86;
+  color: var(--ink-muted);
+}
+
+.why-film__body p {
+  color: var(--ink-muted);
+}
+
+.why-film__body p + p {
+  margin-top: 1.35rem;
+}
+
+/* ==========================================================================
+   4. Full-Width "VIEW MY WORK" Cinematic Banner
+   ========================================================================== */
+
+.about-work-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 58vh, 640px);
+  overflow: hidden;
+  background: var(--bg-ink);
+}
+
+.about-work-banner__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.about-work-banner:hover .about-work-banner__image {
+  transform: scale(1.02);
+}
+
+.about-work-banner__link {
+  position: absolute;
+  bottom: 8%;
+  right: 6%;
+  z-index: 3;
+  text-decoration: none;
+  background: rgba(20, 28, 46, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 1.75rem 2.75rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-dark);
+  transition: all var(--dur-fast) var(--ease-out);
+  text-align: right;
+}
+
+.about-work-banner__link:hover {
+  background: rgba(12, 19, 34, 0.92);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.banner-tagline-title {
+  display: block;
+  font-family: var(--ff-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+  margin-bottom: 0.35rem;
+}
+
+.banner-tagline-sub {
+  display: block;
+  font-family: var(--ff-editorial);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   5. "FOLLOW ALONG ON INSTAGRAM" Strip
+   ========================================================================== */
+
+.about-instagram {
+  padding-top: clamp(4rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4rem);
+  text-align: center;
+  background-color: var(--bg-primary);
+}
+
+.instagram-eyebrow {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: 0.5rem;
+}
+
+.instagram-handle {
+  display: inline-block;
+  font-family: var(--ff-editorial);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--ink-primary);
+  text-decoration: none;
+  margin-bottom: 2.5rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.instagram-handle:hover {
+  color: var(--gold-ink);
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.instagram-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--bg-ivory);
+}
+
+.instagram-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.instagram-card:hover img { transform: scale(1.08); }
+
+.instagram-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(20, 28, 46, 0.52);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.instagram-card:hover .instagram-overlay { opacity: 1; }
+
+.instagram-overlay svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--gold-bright);
+}
+
+@media (max-width: 980px) {
+  .about-hero-editorial__container { grid-template-columns: 1fr; gap: 3.5rem; }
+  .hero-editorial__visual { height: 420px; max-width: 520px; margin-inline: auto; }
+  .hero-editorial__content { text-align: center; padding-left: 0; }
+  .hero-editorial__subtitle { margin-inline: auto; }
+  .about-narrative__container { grid-template-columns: 1fr; gap: 3.5rem; }
+  .about-narrative__photo { margin-inline: auto; max-width: 400px; }
+  .about-why-film__container { grid-template-columns: 1fr; gap: 3.5rem; }
+  .why-film__visual { height: 380px; max-width: 500px; margin-inline: auto; }
+  .why-film__content {
+    border-left: none;
+    border-top: 1px solid var(--border-gold);
+    padding-left: 0;
+    padding-top: 2.5rem;
+    text-align: center;
+  }
+  .about-work-banner__link {
+    right: 50%;
+    transform: translateX(50%);
+    text-align: center;
+    width: min(90%, 420px);
+  }
+  .about-work-banner__link:hover { transform: translateX(50%) translateY(-4px); }
+  .instagram-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+}
+
+@media (max-width: 640px) {
+  .about-hero-editorial { padding-top: calc(var(--header-h) + 2rem); padding-bottom: 3.5rem; }
+  .hero-editorial__visual { height: 350px; }
+  .about-narrative { padding-block: 3.5rem; }
+  .about-why-film { padding-block: 4rem; }
+  .why-film__visual { height: 310px; }
+  .about-work-banner__link { padding: 1.25rem 1.5rem; }
+  .banner-tagline-title { font-size: 1.2rem; }
+  .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ==========================================================================
+   Luxury Editorial Curtain Reveal Animation
+   ========================================================================== */
+
+.curtain-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.curtain-reveal.curtain-ready > img,
+.curtain-reveal.curtain-ready .about-work-banner__image {
+  transform: scale(1.14);
+  transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+  will-change: transform;
+}
+
+.curtain-shutter {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-ink) 100%);
+  z-index: 6;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.curtain-shutter::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-ink) 0%, var(--gold-bright) 50%, var(--gold-mid) 100%);
+  box-shadow: 0 0 16px rgba(231, 207, 158, 0.72);
+}
+
+.curtain-shutter-accent {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #27324b 0%, var(--gold-mid) 100%);
+  z-index: 5;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.curtain-reveal.is-revealed .curtain-shutter { transform: translateY(-102%); }
+.curtain-reveal.is-revealed .curtain-shutter-accent {
+  transform: translateY(-102%);
+  transition-delay: 0.12s;
+}
+
+.curtain-reveal.is-revealed > img,
+.curtain-reveal.is-revealed .about-work-banner__image {
+  transform: scale(1);
+}
+
+.curtain-reveal.is-revealed:hover > img,
+.hero-editorial__visual:hover .hero-editorial__photo-front.is-revealed img,
+.hero-editorial__visual:hover .hero-editorial__photo-back.is-revealed img,
+.about-narrative__photo.is-revealed:hover img,
+.about-work-banner.is-revealed:hover .about-work-banner__image {
+  transform: scale(1.03);
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-shutter,
+  .curtain-shutter-accent { display: none !important; }
+  .curtain-reveal img,
+  .curtain-reveal .about-work-banner__image {
+    transform: none !important;
+    transition: none !important;
+  }
+}

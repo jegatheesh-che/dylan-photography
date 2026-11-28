@@ -1,0 +1,792 @@
+/* ==========================================================================
+   Dylan Photography — Client Reviews & Social Authority Stylesheet
+   ========================================================================== */
+
+main.page {
+  background: var(--bg-ivory);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.reviews-hero {
+  text-align: center;
+  padding-top: calc(var(--header-h) + var(--space-2xl));
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.reviews-hero h1 {
+  font-family: var(--ff-display);
+  color: var(--ink-primary);
+}
+
+.reviews-hero h1 em {
+  font-family: var(--ff-editorial);
+  font-style: italic;
+  color: var(--gold-ink);
+}
+
+.reviews-hero .lede {
+  font-family: var(--ff-editorial);
+  font-size: clamp(1.15rem, 1.4vw, 1.38rem);
+  margin-inline: auto;
+  margin-top: var(--space-md);
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Filter / Category Chips
+   -------------------------------------------------------------------------- */
+.reviews-filter-bar {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.reviews-filter-label {
+  display: block;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.reviews-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--bg-cream);
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+}
+
+.reviews-filter-bar {
+  text-align: center;
+}
+
+.review-chip {
+  font-family: var(--ff-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  transition: all var(--dur-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.review-chip:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.review-chip.is-active {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-ink) 100%);
+  color: var(--ink-on-dark);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 16px -4px rgba(15, 21, 35, 0.25);
+  font-weight: 600;
+}
+
+.review-chip.is-active .chip-count {
+  color: var(--gold);
+}
+
+.chip-count {
+  font-size: 0.7rem;
+  opacity: 0.72;
+}
+
+/* --------------------------------------------------------------------------
+   Reviews Grid (3 Columns Luxury Testimonial Cards)
+   -------------------------------------------------------------------------- */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  align-items: start;
+}
+
+.review-card {
+  background: var(--bg-primary);
+  border: 1px solid rgba(66, 133, 244, 0.16);
+  border-radius: var(--radius-card);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--dur-med) var(--ease-out),
+              box-shadow var(--dur-med) var(--ease-out),
+              border-color var(--dur-med) var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4285F4 0%, #4285F4 25%, #EA4335 25%, #EA4335 50%, #FBBC05 50%, #FBBC05 75%, #34A853 75%, #34A853 100%);
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-editorial);
+  border-color: rgba(66, 133, 244, 0.45);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.review-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #4285F4;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.24);
+  color: #ffffff;
+  font-family: var(--ff-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.review-card:nth-child(4n+2) .review-card__avatar {
+  background: #EA4335;
+  box-shadow: 0 4px 12px rgba(234, 67, 53, 0.24);
+}
+
+.review-card:nth-child(4n+3) .review-card__avatar {
+  background: #34A853;
+  box-shadow: 0 4px 12px rgba(52, 168, 83, 0.24);
+}
+
+.review-card:nth-child(4n+4) .review-card__avatar {
+  background: #E37400;
+  box-shadow: 0 4px 12px rgba(227, 116, 0, 0.24);
+}
+
+.review-card__author-info {
+  min-width: 0;
+}
+
+.review-card__author {
+  font-family: var(--ff-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.review-card__badge {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.review-card__badge-check {
+  color: #1a73e8;
+  font-weight: 700;
+}
+
+.review-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.review-card__stars {
+  color: #FBBC05;
+  font-size: 0.96rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.review-card__date {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+}
+
+.review-card__body {
+  font-family: var(--ff-editorial);
+  font-size: 1.08rem;
+  line-height: 1.66;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.review-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+
+.review-service-tag {
+  font-family: var(--ff-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  background: var(--bg-gold-subtle);
+  border: 1px solid var(--border-gold);
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-pill);
+}
+
+.review-verified-tag {
+  font-family: var(--ff-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #137333;
+  background: #e6f4ea;
+  border: 1px solid rgba(52, 168, 83, 0.28);
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Call-to-Action Banner
+   -------------------------------------------------------------------------- */
+.reviews-cta-banner {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.5rem, 4vw, 3.5rem);
+  background: linear-gradient(155deg, var(--bg-dark) 0%, var(--bg-ink) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-editorial);
+  color: var(--ink-on-dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-dark);
+}
+
+.reviews-cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(229, 198, 144, 0.24);
+  pointer-events: none;
+}
+
+.reviews-cta__title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 400;
+  color: var(--ink-on-dark);
+  margin-bottom: var(--space-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.reviews-cta__title em {
+  font-family: var(--ff-editorial);
+  font-style: italic;
+  color: var(--gold);
+}
+
+.reviews-cta__lede {
+  font-family: var(--ff-editorial);
+  font-size: clamp(1.1rem, 1.4vw, 1.32rem);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 54ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Side-by-Side Duo: Google Review Profile & Instagram Studio Cards
+   -------------------------------------------------------------------------- */
+.social-profiles-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  max-width: 820px;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  align-items: stretch;
+}
+
+.social-profile-card {
+  width: 100%;
+  position: relative;
+  display: flex;
+}
+
+.social-profile-card__inner {
+  width: 100%;
+  background: var(--bg-primary);
+  border-radius: var(--radius-editorial);
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-med) var(--ease-out),
+              box-shadow var(--dur-med) var(--ease-out),
+              border-color var(--dur-med) var(--ease-out);
+}
+
+.social-profile-card--google .social-profile-card__inner {
+  border-color: rgba(66, 133, 244, 0.22);
+}
+
+.social-profile-card--google .social-profile-card__inner::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #4285F4 0%, #4285F4 25%, #EA4335 25%, #EA4335 50%, #FBBC05 50%, #FBBC05 75%, #34A853 75%, #34A853 100%);
+  position: relative;
+  z-index: 3;
+}
+
+.social-profile-card__inner:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-gold);
+  box-shadow: 0 30px 60px -15px rgba(20, 28, 46, 0.2);
+}
+
+.social-profile-card--google .social-profile-card__inner:hover {
+  border-color: rgba(66, 133, 244, 0.55);
+  box-shadow: 0 30px 60px -15px rgba(66, 133, 244, 0.2);
+}
+
+.social-profile-card__banner {
+  height: 104px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-ink);
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.social-profile-card__banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.social-profile-card__inner:hover .social-profile-card__banner-img {
+  transform: scale(1.04);
+}
+
+.social-profile-card__banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 28, 46, 0.24) 0%, rgba(12, 19, 34, 0.78) 100%);
+}
+
+.social-profile-card__banner-overlay--instagram {
+  background: linear-gradient(180deg, rgba(15, 21, 35, 0.2) 0%, rgba(15, 21, 35, 0.78) 100%);
+}
+
+.social-profile-card__banner-brand {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  text-align: right;
+  z-index: 2;
+}
+
+.banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(12, 19, 34, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 198, 144, 0.45);
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--ff-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.banner-badge--google {
+  background: rgba(255, 255, 255, 0.94);
+  color: #202124;
+  border-color: rgba(66, 133, 244, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.banner-badge--instagram {
+  border-color: rgba(229, 198, 144, 0.55);
+  color: var(--gold-bright);
+}
+
+.banner-slogan {
+  font-family: var(--ff-editorial);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--gold);
+  margin: 0.2rem 0 0;
+}
+
+.social-profile-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding-inline: 1.25rem;
+  position: relative;
+}
+
+.social-profile-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-primary);
+  background: var(--bg-ink);
+  overflow: hidden;
+  position: relative;
+  margin-top: -28px;
+  box-shadow: 0 8px 20px rgba(20, 28, 46, 0.22);
+  flex-shrink: 0;
+  display: block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.social-profile-card--google .social-profile-card__avatar {
+  border: 3px solid #ffffff;
+  background: var(--bg-primary);
+  box-shadow: 0 8px 20px rgba(15, 21, 35, 0.16);
+}
+
+.social-profile-card__avatar--instagram {
+  padding: 2px;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-profile-card__avatar:hover {
+  transform: scale(1.04);
+}
+
+.social-profile-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.social-profile-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.social-profile-card__actions .social-action-btn--icon {
+  width: 30px;
+  height: 30px;
+}
+
+.social-profile-card__actions .social-action-btn--icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.social-profile-card--google .social-action-btn--icon {
+  color: #EA4335;
+  border-color: rgba(234, 67, 53, 0.25);
+}
+
+.social-profile-card--google .social-action-btn--icon:hover {
+  background: #fef2f2;
+  border-color: #EA4335;
+}
+
+.social-profile-card__actions .social-action-btn--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.9rem;
+  font-family: var(--ff-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: #1a73e8;
+  color: #ffffff;
+  border: 1px solid #1a73e8;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.social-action-btn--instagram-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.9rem;
+  font-family: var(--ff-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-ink) 100%);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-gold);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.social-profile-card__actions .social-action-btn--primary:hover {
+  background: #1558b0;
+  color: #ffffff;
+  border-color: #1558b0;
+  transform: translateY(-1px);
+}
+
+.social-action-btn--instagram-primary:hover {
+  background: var(--gold);
+  color: var(--bg-ink);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.social-profile-card__actions .social-action-btn--secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.85rem;
+  font-family: var(--ff-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--bg-ivory);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.social-profile-card__actions .social-action-btn--secondary:hover {
+  background: var(--bg-ink);
+  color: var(--gold-bright);
+  border-color: var(--bg-ink);
+}
+
+.social-profile-card__body {
+  padding: 0.85rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.social-profile-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.social-profile-card__name {
+  font-family: var(--ff-serif);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.social-profile-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.social-profile-card__name a:hover {
+  color: var(--gold-ink);
+}
+
+.social-profile-card__title-row .verified-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.social-profile-card__handle {
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  margin: 2px 0 0;
+}
+
+.social-profile-card__bio {
+  font-family: var(--ff-sans);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-block: 0.55rem 0.8rem;
+}
+
+.social-profile-card__meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  font-family: var(--ff-sans);
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+}
+
+.instagram-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 0.85rem;
+}
+
+.instagram-mini-item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  display: block;
+  background: var(--bg-ink);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.instagram-mini-item:hover {
+  transform: scale(1.03);
+  z-index: 2;
+}
+
+.instagram-mini-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.social-profile-card__stats {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.5rem 0.85rem;
+}
+
+.social-profile-card--google .social-profile-card__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.social-profile-card__stats .stat-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.social-profile-card__stats .stat-group + .stat-group {
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 0.85rem;
+}
+
+.social-profile-card__stats .stat-number {
+  font-family: var(--ff-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 1.3rem;
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink-primary);
+}
+
+.social-profile-card__stats .stat-stars {
+  font-size: 0.82rem;
+  color: #FBBC05;
+}
+
+.social-profile-card__stats .stat-label {
+  font-size: 0.68rem;
+  color: var(--ink-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .social-profiles-duo {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 720px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-profile-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .social-profile-card__actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .reviews-cta-banner {
+    margin-bottom: 4.5rem;
+  }
+}

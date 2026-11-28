@@ -1,0 +1,18 @@
+# Local tool / Playwright verification artifacts
+.playwright-mcp/
+
+# Raw unoptimized source uploads & archive dump (~1.2 GB, exceeds GitHub 100 MB limit)
+assets/dylan originals/
+
+# Unused/replaced legacy video masters (hero uses optimized education-hero.mp4)
+assets/video/education.mp4
+assets/video/educationn.mp4
+assets/video/dylan-highlight.mp4
+assets/video/dylan-reel.mp4
+assets/video/hero.mp4
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

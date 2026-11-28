@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  Shared shell for founder/website-analysis.html and founder/website-risk-report.html.
+  Copy this file's structure, replace every {{PLACEHOLDER}}, delete unused components,
+  and keep the file self-contained (no external fonts, scripts, or images).
+  Never place secrets or private customer data in the report.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{REPORT_TITLE}} - {{PROJECT_NAME}}</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --text: #1c2430; --muted: #5b6676; --border: #dde1e7;
+    --accent: #2457c5;
+    --critical: #b42318; --high: #c2410c; --medium: #a16207; --low: #2563eb;
+    --confirmed: #0f766e; --plausible: #6d28d9; --unverified: #475569;
+    --code-bg: #eef1f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151b; --surface: #1a2029; --text: #e6e9ee; --muted: #9aa5b5; --border: #2c3542;
+      --accent: #7aa2ff; --critical: #ff8a80; --high: #ffab70; --medium: #f2c14e; --low: #8ab4ff;
+      --confirmed: #5eead4; --plausible: #c4b5fd; --unverified: #b6c0cf; --code-bg: #232b37;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 20px 64px; }
+  header.cover { padding: 32px 0 16px; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+  header.cover h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.2; }
+  .meta { color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .notice { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+            padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: .95rem; }
+  nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; margin: 20px 0 32px; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin: 36px 0; }
+  h2 { font-size: 1.4rem; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+  p, li { max-width: 80ch; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code, pre { background: var(--code-bg); border-radius: 4px; font: .88rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { padding: 1px 5px; }
+  pre { padding: 12px 14px; overflow-x: auto; margin: 8px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+  .stat .n { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+  .stat .l { color: var(--muted); font-size: .85rem; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+           border: 1px solid currentColor; white-space: nowrap; }
+  .sev-critical { color: var(--critical); } .sev-high { color: var(--high); }
+  .sev-medium { color: var(--medium); } .sev-low { color: var(--low); }
+  .st-confirmed { color: var(--confirmed); } .st-plausible { color: var(--plausible); } .st-unverified { color: var(--unverified); }
+  .finding { background: var(--surface); border: 1px solid var(--border); border-left-width: 5px; border-radius: 8px;
+             padding: 14px 18px; margin: 14px 0; }
+  .finding.critical { border-left-color: var(--critical); } .finding.high { border-left-color: var(--high); }
+  .finding.medium { border-left-color: var(--medium); } .finding.low { border-left-color: var(--low); }
+  .finding h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .finding .id { color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .finding .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .finding dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 6px 14px; }
+  .finding dt { color: var(--muted); font-size: .88rem; font-weight: 600; }
+  .finding dd { margin: 0; }
+  @media (max-width: 620px) {
+    nav.toc ol { columns: 1; }
+    .finding dl { grid-template-columns: 1fr; gap: 2px; }
+    .finding dt { margin-top: 8px; }
+  }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+  @media print {
+    body { background: #fff; color: #000; }
+    .finding, .stat, .notice, .table-scroll { break-inside: avoid; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <h1>{{REPORT_TITLE}}</h1>
+  <div class="meta">
+    <span>Project: {{PROJECT_NAME}}</span>
+    <span>Date: {{YYYY-MM-DD}}</span>
+    <span>Scope: {{SCOPE}}</span>
+    <span>Method: {{METHOD}}</span>
+  </div>
+  <div class="notice">
+    This audit was read-only: no website files, data, or configuration were changed.
+    Findings are labeled <strong>Confirmed</strong>, <strong>Plausible risk</strong>, or <strong>Unverified concern</strong>.
+    Nothing here guarantees search rankings, security, or future behavior.
+    {{RISK_REPORT_ONLY: This report describes weaknesses; keep it out of public web access.}}
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#summary">{{SECTION_1}}</a></li>
+    <li><a href="#section-2">{{SECTION_2}}</a></li>
+    <!-- one entry per required section from the report spec -->
+  </ol>
+</nav>
+
+<main>
+
+<section id="summary">
+  <h2>{{SECTION_1}}</h2>
+  <p>{{TEXT}}</p>
+
+  <!-- Dashboard component (Report B) -->
+  <div class="grid">
+    <div class="stat"><div class="n sev-critical">{{N}}</div><div class="l">Critical</div></div>
+    <div class="stat"><div class="n sev-high">{{N}}</div><div class="l">High</div></div>
+    <div class="stat"><div class="n sev-medium">{{N}}</div><div class="l">Medium</div></div>
+    <div class="stat"><div class="n sev-low">{{N}}</div><div class="l">Low</div></div>
+  </div>
+</section>
+
+<section id="section-2">
+  <h2>{{SECTION_2}}</h2>
+
+  <!-- Table component: wrap in .table-scroll so wide tables never break the page -->
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>{{COL}}</th><th>{{COL}}</th></tr></thead>
+      <tbody><tr><td>{{CELL}}</td><td>{{CELL}}</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Finding component (Report B). Use class critical | high | medium | low -->
+  <article class="finding high" id="SEC-01">
+    <h3><span class="id">SEC-01</span>{{TITLE}}</h3>
+    <div class="badges">
+      <span class="badge sev-high">High</span>
+      <span class="badge st-confirmed">Confirmed</span>
+    </div>
+    <dl>
+      <dt>Severity rationale</dt><dd>{{ONE_SENTENCE}}</dd>
+      <dt>Impact / Likelihood</dt><dd>{{Low|Medium|High}} / {{Low|Medium|High}}</dd>
+      <dt>Location</dt><dd><code>{{path/to/file:line}}</code></dd>
+      <dt>Evidence</dt><dd>{{MASKED_EVIDENCE_AND_HOW_TO_VERIFY}}</dd>
+      <dt>Root cause</dt><dd>{{TEXT}}</dd>
+      <dt>Consequence</dt><dd>{{TEXT}}</dd>
+      <dt>Mitigation</dt><dd>{{CONCRETE_STEPS}}</dd>
+      <dt>Effort</dt><dd>{{S|M|L}}</dd>
+    </dl>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  Generated {{YYYY-MM-DD}} by the website-engineering-guardian skill. Review findings with a qualified person before acting on them.
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "business": {
+    "name": "Dylan Photography",
+    "tagline": "Your Story, Framed for Generations.",
+    "foundedYear": 2012,
+    "phone": {
+      "display": "+1 (647) 407-6634",
+      "href": "tel:+16474076634",
+      "international": "+1-647-407-6634",
+      "raw": "16474076634"
+    },
+    "email": {
+      "display": "gta.dpstudios@gmail.com",
+      "href": "mailto:gta.dpstudios@gmail.com"
+    },
+    "location": {
+      "town": "Ajax",
+      "province": "Ontario",
+      "country": "Canada",
+      "display": "Ajax, Ontario",
+      "fullDisplay": "Ajax, Ontario · Available worldwide",
+      "areasServed": [
+        "Toronto",
+        "Greater Toronto Area",
+        "Worldwide"
+      ]
+    },
+    "social": {
+      "instagram": {
+        "handle": "@dylan_photographer",
+        "url": "https://www.instagram.com/dylan_photographer/?hl=en"
+      },
+      "youtube": {
+        "handle": "@dylan_photographerPro",
+        "url": "https://www.youtube.com/@dylan_photographerPro"
+      },
+      "plandaro": {
+        "url": "https://plandaro.com"
+      }
+    }
+  },
+  "team": [
+    {
+      "name": "Thanushan",
+      "role": "Management / Lead Cinematographer",
+      "photo": "assets/img/team/thanushan.webp"
+    },
+    {
+      "name": "Theeban",
+      "role": "Management / Lead Photographer",
+      "photo": "assets/img/team/theeban.webp"
+    },
+    {
+      "name": "Nirojan",
+      "role": "Lead Photographer",
+      "photo": "assets/img/team/nirojan.webp"
+    },
+    {
+      "name": "Thusika",
+      "role": "Lead Photographer",
+      "photo": "assets/img/team/thusika.webp"
+    },
+    {
+      "name": "Anosh",
+      "role": "Cinematographer",
+      "photo": "assets/img/team/anosh.webp"
+    },
+    {
+      "name": "Thinesh",
+      "role": "Photographer",
+      "photo": "assets/img/team/thinesh.webp"
+    },
+    {
+      "name": "Vithu",
+      "role": "Cinematographer",
+      "photo": "assets/img/team/vithu.webp"
+    }
+  ]
+}
+

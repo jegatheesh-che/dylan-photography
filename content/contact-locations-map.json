@@ -1,0 +1,328 @@
+{
+  "description": "Exhaustive registry mapping where contact information exists across the entire website.",
+  "masterSource": "content/contacts.json",
+  "dataPoints": {
+    "phone": {
+      "display": "+1 (647) 407-6634",
+      "href": "tel:+16474076634",
+      "schemaFormat": "+1-647-407-6634"
+    },
+    "email": {
+      "display": "gta.dpstudios@gmail.com",
+      "href": "mailto:gta.dpstudios@gmail.com"
+    },
+    "location": {
+      "cityProvince": "Ajax, Ontario",
+      "fullDisplay": "Ajax, Ontario · Available worldwide",
+      "schemaArea": [
+        "Toronto",
+        "Greater Toronto Area"
+      ]
+    }
+  },
+  "occurrences": [
+    {
+      "filePath": "index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        },
+        {
+          "component": "Structured Data (Schema.org LocalBusiness)",
+          "selector": "script[type='application/ld+json']",
+          "items": [
+            "phone",
+            "email"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "about/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "contact/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Main Contact Info Box (Say Hello sidebar)",
+          "selector": ".contact-card .contact-card__detail",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "cinematography-info/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "education/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "faq/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "films/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "galleries/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "locations/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "reviews/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "blog/blog-1/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "blog/blog-2/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    },
+    {
+      "filePath": "blog/blog-3/index.html",
+      "locations": [
+        {
+          "component": "Mobile Menu Footer",
+          "selector": ".mobile-menu__footer",
+          "items": [
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "component": "Site Footer Contact Column",
+          "selector": ".site-footer__contact",
+          "items": [
+            "email",
+            "phone",
+            "location"
+          ]
+        }
+      ]
+    }
+  ]
+}
