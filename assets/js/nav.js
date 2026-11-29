@@ -177,15 +177,40 @@
     const body = document.body;
     menu.setAttribute('aria-hidden', menu.dataset.open === 'true' ? 'false' : 'true');
 
-    if (!menu.querySelector('.mobile-menu__close')) {
-      const closeBtn = document.createElement('button');
+    // Ensure dedicated branded header with Home logo exists inside drawer
+    let menuHeader = menu.querySelector('.mobile-menu__header');
+    if (!menuHeader) {
+      menuHeader = document.createElement('div');
+      menuHeader.className = 'mobile-menu__header';
+
+      const headerLogo = header ? header.querySelector('.site-header__logo') : null;
+      const homeHref = headerLogo ? (headerLogo.getAttribute('href') || './') : './';
+      const logoImg = headerLogo ? headerLogo.querySelector('img') : null;
+      const logoSrc = logoImg ? (logoImg.getAttribute('src') || 'assets/img/logo.webp') : 'assets/img/logo.webp';
+
+      const brandLink = document.createElement('a');
+      brandLink.href = homeHref;
+      brandLink.className = 'mobile-menu__brand';
+      brandLink.setAttribute('aria-label', 'Dylan Photography — Return to Home');
+      brandLink.innerHTML = `<img src="${logoSrc}" alt="Dylan Photography" class="mobile-menu__brand-img">`;
+      brandLink.addEventListener('click', () => closeMenu());
+
+      menuHeader.appendChild(brandLink);
+      menu.prepend(menuHeader);
+    }
+
+    let closeBtn = menu.querySelector('.mobile-menu__close');
+    if (!closeBtn) {
+      closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'mobile-menu__close';
       closeBtn.setAttribute('aria-label', 'Close menu');
       closeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-      closeBtn.addEventListener('click', () => closeMenu());
-      menu.prepend(closeBtn);
+      menuHeader.appendChild(closeBtn);
+    } else if (closeBtn.parentElement !== menuHeader) {
+      menuHeader.appendChild(closeBtn);
     }
+    closeBtn.addEventListener('click', () => closeMenu());
 
     function openMenu() {
       menu.dataset.open = 'true';

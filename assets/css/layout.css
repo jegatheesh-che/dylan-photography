@@ -272,7 +272,7 @@
   background: linear-gradient(165deg, var(--bg-dark) 0%, var(--bg-ink) 55%, var(--bg-abyss) 100%);
   color: var(--ink-on-dark);
   z-index: 95;
-  padding: calc(var(--header-h) + var(--space-lg)) var(--gutter) var(--space-xl);
+  padding: clamp(1rem, 2.8vh, 1.6rem) var(--gutter) var(--space-xl);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-14px);
@@ -294,11 +294,46 @@
               visibility 0s linear 0s;
 }
 
+/* Dedicated Branded Header Bar inside Mobile Menu Drawer */
+.mobile-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: clamp(0.75rem, 2vh, 1.15rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: clamp(0.75rem, 2vh, 1.25rem);
+  flex-shrink: 0;
+}
+
+.mobile-menu__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.2rem 0;
+}
+
+.mobile-menu__brand-img {
+  height: clamp(28px, 6.5vw, 36px);
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.mobile-menu__brand:active .mobile-menu__brand-img {
+  opacity: 0.7;
+  transform: scale(0.97);
+}
+
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
   gap: clamp(0.85rem, 2.5vh, 1.35rem);
-  margin-top: var(--space-md);
+  margin-top: 0.5rem;
 }
 
 .mobile-menu__link {
@@ -357,6 +392,13 @@ body[data-menu-open="true"] {
               transform var(--dur-fast) var(--ease-out);
 }
 
+.mobile-menu__header .mobile-menu__close {
+  position: static;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
+}
+
 .mobile-menu__close svg {
   width: 18px;
   height: 18px;
@@ -371,7 +413,7 @@ body[data-menu-open="true"] {
 
 @media (max-width: 640px) {
   .mobile-menu {
-    padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem;
+    padding: clamp(0.85rem, 2vh, 1.25rem) var(--gutter) 2rem;
   }
   .mobile-menu__close {
     width: 40px;

@@ -19,7 +19,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../../assets/css/theme.css?v=53">
-  <link rel="stylesheet" href="../../assets/css/layout.css?v=64">
+  <link rel="stylesheet" href="../../assets/css/layout.css?v=65">
   <link rel="stylesheet" href="../../assets/css/venue-detail.css?v=1">
 </head>
 <body>
@@ -53,8 +53,17 @@
 
   <!-- Mobile Overlay Drawer Navigation -->
   <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true">
+    <div class="mobile-menu__header">
+      <a href="../../" class="mobile-menu__brand" aria-label="Dylan Photography — Return to Home">
+        <img src="../../assets/img/logo.webp" alt="Dylan Photography" class="mobile-menu__brand-img">
+      </a>
+      <button class="mobile-menu__close" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
     <nav aria-label="Mobile primary">
       <ul class="mobile-menu__list">
+        <li><a href="../../" class="mobile-menu__link">Home</a></li>
         <li><a href="../../galleries/" class="mobile-menu__link">Portfolio</a></li>
         <li><a href="../../process/" class="mobile-menu__link">Process</a></li>
         <li><a href="../" class="mobile-menu__link" aria-current="page">Locations</a></li>
@@ -207,7 +216,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../../assets/js/footer-parallax.js?v=53" defer></script>
-  <script src="../../assets/js/nav.js?v=64" defer></script>
+  <script src="../../assets/js/nav.js?v=65" defer></script>
   <script src="../../assets/js/venue-detail.js?v=1" defer></script>
 </body>
 </html>
