@@ -611,13 +611,14 @@ body.contact-page-body {
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
+  /* ── Root fix: stack backdrop above content, not side-by-side ── */
   .contact-split-hero {
     min-height: auto;
     padding-top: 0;
+    display: block;           /* remove flex — prevents backdrop + container squishing */
   }
 
   .contact-split-hero__backdrop {
-    display: block;
     position: relative;
     top: auto;
     right: auto;
@@ -639,8 +640,13 @@ body.contact-page-body {
     );
   }
 
+  /* Container now a simple centred block, full content-width */
   .contact-split-hero__container {
-    grid-template-columns: 1fr;
+    position: static;
+    width: min(92%, 1260px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr;    /* single column */
     gap: 2rem;
     padding-top: 2rem;
     padding-bottom: 3.5rem;
