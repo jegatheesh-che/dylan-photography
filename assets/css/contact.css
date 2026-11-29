@@ -613,7 +613,7 @@ body.contact-page-body {
 @media (max-width: 980px) {
   .contact-split-hero {
     min-height: auto;
-    padding-top: var(--header-h);
+    padding-top: 0;
   }
 
   .contact-split-hero__backdrop {
@@ -622,27 +622,27 @@ body.contact-page-body {
     top: auto;
     right: auto;
     width: 100%;
-    height: 240px;
+    height: 260px;
     border-radius: 0;
   }
 
   .contact-split-hero__backdrop img {
-    object-position: center 22%;
+    object-position: center 25%;
   }
 
   .contact-split-hero__backdrop::after {
     background: linear-gradient(
       180deg,
-      rgba(20, 28, 46, 0.1) 0%,
-      rgba(250, 248, 244, 0.08) 65%,
+      rgba(20, 28, 46, 0.08) 0%,
+      rgba(250, 248, 244, 0.05) 60%,
       var(--bg-ivory) 100%
     );
   }
 
   .contact-split-hero__container {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
-    padding-top: 1.75rem;
+    gap: 2rem;
+    padding-top: 2rem;
     padding-bottom: 3.5rem;
   }
 
@@ -657,6 +657,86 @@ body.contact-page-body {
 }
 
 @media (max-width: 768px) {
+  /* Hero section — compact mobile */
+  .contact-split-hero {
+    min-height: auto;
+  }
+
+  .contact-split-hero__backdrop {
+    height: 220px;
+  }
+
+  .contact-split-hero__container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    gap: 1.75rem;
+  }
+
+  /* Title scales down properly */
+  .contact-details__title {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact-details__lede {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 100%;
+  }
+
+  /* Meta items — prevent long address overflow */
+  .contact-meta-value {
+    font-size: 1rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-meta-list {
+    gap: 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  /* QR card compact */
+  .contact-qr-card {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.75rem;
+    max-width: 100%;
+  }
+
+  .contact-qr-card img {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Form card — full width, no extra padding */
+  .contact-form-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius-card, 12px);
+  }
+
+  .contact-form-card__title {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-form-grid {
+    gap: 1.25rem;
+  }
+
+  /* Form inputs — ensure full width, no box overflow */
+  .form-input,
+  .form-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 1rem;         /* prevents iOS auto-zoom */
+    padding: 0.85rem 0.9rem;
+  }
+
+  .form-textarea {
+    min-height: 110px;
+  }
+
+  /* Gallery section */
   .contact-gallery-band {
     padding: 2.5rem 0 1.75rem;
   }
@@ -681,8 +761,8 @@ body.contact-page-body {
   }
 
   .contact-gallery-card {
-    flex: 0 0 78%;
-    max-width: 78%;
+    flex: 0 0 80%;
+    max-width: 80%;
     scroll-snap-align: start;
   }
 
@@ -690,13 +770,31 @@ body.contact-page-body {
     display: flex;
     margin-top: 1rem;
   }
+
+  /* Quote section */
+  .contact-quote-section {
+    padding-block: 3rem;
+  }
+
+  .contact-quote-text {
+    font-size: clamp(1.2rem, 4.5vw, 1.65rem);
+  }
 }
 
 @media (max-width: 640px) {
+  /* Backdrop shorter on small phones */
   .contact-split-hero__backdrop {
-    height: 210px;
+    height: 190px;
   }
 
+  .contact-split-hero__container {
+    width: 92%;
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+    gap: 1.5rem;
+  }
+
+  /* Name row: stack on small screens */
   .form-group-row {
     grid-template-columns: 1fr;
     gap: 1.1rem;
@@ -706,18 +804,7 @@ body.contact-page-body {
     display: none;
   }
 
-  .contact-qr-card {
-    padding-right: 1.2rem;
-  }
-
-  .contact-quote-section {
-    padding-block: 3.25rem;
-  }
-
-  .contact-newsletter {
-    padding-block: 3.75rem 5rem;
-  }
-
+  /* Submit row stacks */
   .form-submit-row {
     flex-direction: column;
     align-items: stretch;
@@ -727,5 +814,32 @@ body.contact-page-body {
   .form-submit-btn {
     justify-content: center;
     width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  /* QR card stays tidy */
+  .contact-qr-card {
+    padding: 0.75rem 0.9rem;
+    gap: 0.9rem;
+  }
+
+  /* Quote section */
+  .contact-quote-section {
+    padding-block: 2.75rem;
+  }
+
+  /* Gallery card wider on tiny screen */
+  .contact-gallery-card {
+    flex: 0 0 88%;
+    max-width: 88%;
+  }
+
+  /* Follow icons row */
+  .contact-follow {
+    margin-top: 1rem;
+  }
+
+  .contact-follow__icons {
+    gap: 0.75rem;
   }
 }
