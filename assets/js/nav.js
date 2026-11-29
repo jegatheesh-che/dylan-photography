@@ -6,37 +6,26 @@
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion) return;
 
-  // Prevent repetitive full-screen blocking across internal page navigation
-  const sessionKey = 'dp_session_entered';
-  const hasVisited = (() => {
-    try {
-      return sessionStorage.getItem(sessionKey) === 'true';
-    } catch (_) {
-      return false;
-    }
-  })();
-
   const LOADER_MARKUP = `
-    <div class="site-loader__viewfinder">
-      <span class="site-loader__bracket site-loader__bracket--tl"></span>
-      <span class="site-loader__bracket site-loader__bracket--tr"></span>
-      <span class="site-loader__bracket site-loader__bracket--bl"></span>
-      <span class="site-loader__bracket site-loader__bracket--br"></span>
-      <svg class="site-loader__iris" viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="32" cy="32" r="23" stroke-opacity="0.25"/>
-        <g class="site-loader__blades" stroke="currentColor">
-          <line x1="32.0" y1="9.0" x2="41.71" y2="33.42"/>
-          <line x1="51.92" y1="20.5" x2="35.63" y2="41.12"/>
-          <line x1="51.92" y1="43.5" x2="25.92" y2="39.7"/>
-          <line x1="32.0" y1="55.0" x2="22.29" y2="30.58"/>
-          <line x1="12.08" y1="43.5" x2="28.37" y2="22.88"/>
-          <line x1="12.08" y1="20.5" x2="38.08" y2="24.3"/>
-        </g>
+    <div class="site-loader__cursive-wrap">
+      <svg class="site-loader__cursive-svg" viewBox="-480 -180 960 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="loader-gold-rose" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#dfba73"/>
+            <stop offset="35%" stop-color="#f5d799"/>
+            <stop offset="70%" stop-color="#fb7ca9"/>
+            <stop offset="100%" stop-color="#dfba73"/>
+          </linearGradient>
+        </defs>
+        <path class="site-loader__cursive-path" d="M -1322.7 78.0 C -1322.7 78.0, -448.0 83.0, -437.3 80.0 C -388.5 66.3, -329.3 43.0, -306.0 3.0 C -282.7 -37.0, -252.0 -163.0, -283.3 -163.0 C -320.7 -163.0, -329.3 60.2, -280.7 61.0 C -249.3 61.5, -240.7 -1.5, -222.2 -1.5 C -220.7 -1.5, -221.3 -2.0, -221.3 -2.0 C -221.3 -2.0, -230.2 2.3, -230.2 1.5 C -248.7 16.0, -246.3 61.0, -216.7 61.0 C -174.0 61.0, -182.0 -8.0, -200.7 -8.0 C -218.0 -8.0, -210.7 40.5, -177.3 40.5 C -150.0 40.5, -143.3 -8.0, -119.3 -8.0 C -100.0 -8.0, -97.3 0.5, -97.3 0.5 C -97.3 0.5, -98.8 -7.9, -118.9 -7.9 C -145.6 -7.9, -152.9 34.1, -148.0 46.5 C -142.7 60.0, -127.2 67.6, -111.3 45.0 C -104.7 35.5, -105.3 20.0, -105.3 20.0 C -105.3 20.0, -104.6 36.8, -100.0 48.0 C -90.7 71.0, -68.7 55.0, -61.3 43.5 C -55.5 34.4, -37.0 -7.8, -17.7 -7.8 C -17.7 -7.9, -15.5 -7.4, -15.5 -7.4 C -15.5 -7.4, -18.9 -7.7, -18.9 -7.6 C -21.4 -7.5, -50.2 3.5, -50.2 35.0 C -50.2 50.5, -41.7 58.3, -34.3 58.3 C -18.0 58.3, -9.2 34.6, -8.7 33.8 C 5.7 12.2, 47.3 -144.5, 14.7 -144.5 C -15.3 -144.5, -15.3 0.5, 1.3 33.0 C 4.9 39.9, 12.0 57.8, 23.3 57.8 C 37.0 57.8, 62.8 36.2, 62.8 -17.8 C 62.8 -34.6, 51.3 64.0, 77.7 64.0 C 108.3 64.0, 128.3 -13.2, 139.3 -13.2 C 150.3 -13.2, 141.0 56.8, 145.3 56.8 C 149.7 56.8, 175.0 -5.0, 193.7 -5.0 C 209.0 -5.0, 189.7 61.0, 211.3 61.0 C 254.3 61.0, 239.7 -6.8, 283.7 -6.8 C 294.7 -6.8, 303.0 2.2, 303.0 2.2 C 303.0 2.2, 293.0 -6.8, 283.7 -6.8 C 251.0 -6.8, 233.2 48.8, 264.3 58.8 C 269.0 60.2, 293.7 53.2, 293.7 17.2 C 293.7 3.2, 292.7 147.4, 292.7 184.5 C 292.7 212.5, 267.0 251.9, 253.3 215.0 C 246.7 197.0, 260.0 138.0, 282.7 111.5 C 300.1 91.1, 338.5 23.1, 342.3 13.9 C 344.0 10.0, 1286.7 12.0, 1286.7 12.0"/>
       </svg>
     </div>
     <span class="site-loader__line"></span>
     <span class="site-loader__label">Dylan Photography</span>
   `;
+
+  const startTime = Date.now();
+  const MIN_DISPLAY_TIME = 850;
 
   function dismissLoader(immediate) {
     const el = document.getElementById('site-loader');
@@ -45,21 +34,17 @@
       el.remove();
       return;
     }
-    el.classList.add('is-leaving');
-    el.style.pointerEvents = 'none';
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, MIN_DISPLAY_TIME - elapsed);
+
     setTimeout(() => {
-      if (el.parentNode) el.remove();
-    }, 240);
+      el.classList.add('is-leaving');
+      el.style.pointerEvents = 'none';
+      setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, 380);
+    }, remaining);
   }
-
-  // If already visited this session or page is already fully rendered, do not show blocking loader
-  if (hasVisited || document.readyState === 'complete') {
-    return;
-  }
-
-  try {
-    sessionStorage.setItem(sessionKey, 'true');
-  } catch (_) {}
 
   let el = document.getElementById('site-loader');
   if (!el && document.body) {
@@ -71,17 +56,13 @@
     document.body.prepend(el);
   }
 
-  // Gracefully dismiss as soon as the initial DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => dismissLoader(false), 80);
-    }, { once: true });
+  if (document.readyState === 'complete') {
+    dismissLoader(false);
   } else {
-    setTimeout(() => dismissLoader(false), 80);
+    window.addEventListener('load', () => dismissLoader(false), { once: true });
+    // Fail-safe ceiling so external resources never freeze the screen
+    setTimeout(() => dismissLoader(false), 2200);
   }
-
-  // Fail-safe ceiling so external resources never hold the view
-  setTimeout(() => dismissLoader(false), 450);
 
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) dismissLoader(true);

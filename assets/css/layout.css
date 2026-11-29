@@ -1311,7 +1311,7 @@ main.page--hero {
 }
 
 /* ==========================================================================
-   Photography Aperture & Viewfinder Page Loader (GPU-Accelerated 60fps)
+   Continuous Cursive Handwriting Page Loader (GPU-Accelerated 60fps)
    ========================================================================== */
 
 .site-loader {
@@ -1322,16 +1322,16 @@ main.page--hero {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.95rem;
-  background: var(--bg-ivory, #fbfaf8);
-  color: var(--ink-primary, #111622);
+  gap: 1.25rem;
+  background: linear-gradient(165deg, #090d16 0%, #0e1422 55%, #070a10 100%);
+  color: #fff;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   contain: strict;
   will-change: opacity, visibility;
-  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.22s step-end;
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.38s step-end;
 }
 
 .site-loader.is-leaving {
@@ -1340,90 +1340,66 @@ main.page--hero {
   pointer-events: none !important;
 }
 
-.site-loader__viewfinder {
-  position: relative;
-  width: 76px;
-  height: 76px;
+.site-loader__cursive-wrap {
+  width: min(90vw, 480px);
+  height: clamp(80px, 12vh, 110px);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
+  position: relative;
 }
 
-.site-loader__bracket {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--gold-ink, #946922);
-  border-style: solid;
-  border-width: 0;
-  opacity: 0.75;
-  transform: translateZ(0);
-  will-change: opacity, transform;
-  animation: loaderFocusPulse 2s ease-in-out infinite alternate;
-}
-
-.site-loader__bracket--tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
-.site-loader__bracket--tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
-.site-loader__bracket--bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-.site-loader__bracket--br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-
-.site-loader__iris {
-  width: 44px;
-  height: 44px;
+.site-loader__cursive-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   display: block;
-  color: var(--ink-primary, #111622);
-  transform-origin: 32px 32px;
-  transform-box: fill-box;
-  transform: translateZ(0);
-  will-change: transform;
-  animation: loaderApertureSpin 1.6s linear infinite;
 }
 
-.site-loader__blades {
-  color: var(--gold-ink, #946922);
+.site-loader__cursive-path {
+  fill: none;
+  stroke: url(#loader-gold-rose);
+  stroke-width: 11px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1400 5000;
+  animation: cursiveHandwritingLoop 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: stroke-dashoffset;
+}
+
+@keyframes cursiveHandwritingLoop {
+  0% {
+    stroke-dashoffset: 1400;
+  }
+  48% {
+    stroke-dashoffset: -1200;
+  }
+  100% {
+    stroke-dashoffset: -5000;
+  }
 }
 
 .site-loader__line {
   width: 52px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-ink, #946922), transparent);
-  opacity: 0.6;
+  background: linear-gradient(90deg, transparent, rgba(229, 198, 144, 0.7), transparent);
+  opacity: 0.8;
 }
 
 .site-loader__label {
   font-family: var(--ff-sans);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--ink-subtle, #566277);
+  color: rgba(229, 198, 144, 0.9);
   margin-top: 0.1rem;
-}
-
-@keyframes loaderApertureSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes loaderFocusPulse {
-  0% {
-    opacity: 0.45;
-    transform: scale(1.02);
-  }
-  100% {
-    opacity: 0.95;
-    transform: scale(0.96);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-loader,
-  .site-loader__iris,
-  .site-loader__bracket {
+  .site-loader__cursive-path {
     animation: none !important;
     transition: none !important;
   }
