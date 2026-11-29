@@ -4,14 +4,26 @@
 
 (function () {
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  // Prevent repetitive full-screen blocking across internal page navigation
+  const sessionKey = 'dp_session_entered';
+  const hasVisited = (() => {
+    try {
+      return sessionStorage.getItem(sessionKey) === 'true';
+    } catch (_) {
+      return false;
+    }
+  })();
+
   const LOADER_MARKUP = `
-    <div class="site-loader__frame">
-      <span class="site-loader__corner site-loader__corner--tl"></span>
-      <span class="site-loader__corner site-loader__corner--tr"></span>
-      <span class="site-loader__corner site-loader__corner--bl"></span>
-      <span class="site-loader__corner site-loader__corner--br"></span>
-      <svg class="site-loader__iris" viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="32" cy="32" r="23"/>
+    <div class="site-loader__viewfinder">
+      <span class="site-loader__bracket site-loader__bracket--tl"></span>
+      <span class="site-loader__bracket site-loader__bracket--tr"></span>
+      <span class="site-loader__bracket site-loader__bracket--bl"></span>
+      <span class="site-loader__bracket site-loader__bracket--br"></span>
+      <svg class="site-loader__iris" viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="32" cy="32" r="23" stroke-opacity="0.25"/>
         <g class="site-loader__blades" stroke="currentColor">
           <line x1="32.0" y1="9.0" x2="41.71" y2="33.42"/>
           <line x1="51.92" y1="20.5" x2="35.63" y2="41.12"/>
@@ -22,92 +34,57 @@
         </g>
       </svg>
     </div>
-    <span class="site-loader__bar"><span></span></span>
+    <span class="site-loader__line"></span>
     <span class="site-loader__label">Dylan Photography</span>
   `;
 
-  function ensureLoader() {
-    let el = document.getElementById('site-loader');
-    if (!el && document.body) {
-      el = document.createElement('div');
-      el.id = 'site-loader';
-      el.className = 'site-loader';
-      el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = LOADER_MARKUP;
-      document.body.prepend(el);
-    }
-    return el;
-  }
-
-  let loaderTimer = null;
-  let removeTimer = null;
   function dismissLoader(immediate) {
     const el = document.getElementById('site-loader');
     if (!el) return;
-    clearTimeout(loaderTimer);
-    if (immediate || reducedMotion) {
+    if (immediate) {
       el.remove();
       return;
     }
     el.classList.add('is-leaving');
-    clearTimeout(removeTimer);
-    removeTimer = setTimeout(() => {
-      if (el.parentNode && el.classList.contains('is-leaving')) {
-        el.remove();
-      }
-    }, 520);
+    el.style.pointerEvents = 'none';
+    setTimeout(() => {
+      if (el.parentNode) el.remove();
+    }, 240);
   }
 
-  if (!reducedMotion && document.body) {
-    ensureLoader();
-    const minBeatMs = 420;
-    const readySchedule = () => {
-      clearTimeout(loaderTimer);
-      loaderTimer = setTimeout(() => dismissLoader(false), minBeatMs);
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', readySchedule, { once: true });
-    } else {
-      readySchedule();
-    }
-    // Fail-safe ceiling so slow external resources never hold the screen
-    setTimeout(() => dismissLoader(false), 1600);
+  // If already visited this session or page is already fully rendered, do not show blocking loader
+  if (hasVisited || document.readyState === 'complete') {
+    return;
   }
+
+  try {
+    sessionStorage.setItem(sessionKey, 'true');
+  } catch (_) {}
+
+  let el = document.getElementById('site-loader');
+  if (!el && document.body) {
+    el = document.createElement('div');
+    el.id = 'site-loader';
+    el.className = 'site-loader';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = LOADER_MARKUP;
+    document.body.prepend(el);
+  }
+
+  // Gracefully dismiss as soon as the initial DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => dismissLoader(false), 80);
+    }, { once: true });
+  } else {
+    setTimeout(() => dismissLoader(false), 80);
+  }
+
+  // Fail-safe ceiling so external resources never hold the view
+  setTimeout(() => dismissLoader(false), 450);
 
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) dismissLoader(true);
-  });
-
-  // Gentle shutter transition on internal page navigation
-  document.addEventListener('click', (e) => {
-    if (reducedMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    const target = link.getAttribute('target');
-    if (target && target !== '_self') return;
-    if (link.hasAttribute('download')) return;
-    const rawHref = link.getAttribute('href') || '';
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
-    let url;
-    try {
-      url = new URL(link.href, window.location.href);
-    } catch (_) {
-      return;
-    }
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
-
-    e.preventDefault();
-    const loader = ensureLoader();
-    if (loader) {
-      loader.classList.remove('is-leaving');
-      loader.classList.add('is-entering');
-      void loader.offsetWidth;
-      loader.classList.remove('is-entering');
-      setTimeout(() => { window.location.href = url.href; }, 190);
-    } else {
-      window.location.href = url.href;
-    }
   });
 })();
 

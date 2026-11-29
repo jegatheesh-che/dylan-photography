@@ -32,8 +32,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
   <link rel="stylesheet" href="../assets/css/theme.css?v=53">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=62">
-  <link rel="stylesheet" href="../assets/css/locations.css?v=61">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=64">
+  <link rel="stylesheet" href="../assets/css/locations.css?v=66">
 
   <!-- Leaflet (OpenStreetMap interactive map) -->
   <link rel="preconnect" href="https://unpkg.com">
@@ -101,19 +101,17 @@
 
   <main id="main" class="page">
 
-    <!-- Hero Header -->
+    <!-- Compact Hero Header -->
     <section class="locations-hero container container--narrow">
-      <span class="locations-hero__eyebrow">Curated Shoot Guide &bull; Toronto &amp; GTA</span>
+      <span class="locations-hero__eyebrow">Toronto &amp; GTA Shoot Guide</span>
       <h1>E-Shoot &amp; Wedding <em>Locations</em></h1>
-      <p class="lede">
-        Explore 102 handpicked Toronto &amp; GTA photography spots — filter by style, search by name or area, or preview every location on the interactive map.
-      </p>
+      <p class="lede">102 curated indoor &amp; outdoor photography spots across Toronto and the GTA.</p>
     </section>
 
-    <!-- Sticky Filter & Search Toolbar -->
+    <!-- Sticky Compact Filter & Search Toolbar -->
     <div class="locations-toolbar" role="region" aria-label="Location Filters and Search">
       <div class="container locations-toolbar__inner">
-        
+
         <!-- Category Filter Tabs -->
         <div class="locations-filters" role="tablist" aria-label="Filter locations by setting">
           <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
@@ -125,7 +123,7 @@
             <span class="filter-count"></span>
           </button>
           <button type="button" class="filter-btn" data-filter="both" role="tab" aria-selected="false">
-            <span>Indoor &amp; Outdoor</span>
+            <span>Both</span>
             <span class="filter-count"></span>
           </button>
           <button type="button" class="filter-btn" data-filter="outdoor" role="tab" aria-selected="false">
@@ -137,29 +135,16 @@
         <!-- Search Bar & Map Toggle -->
         <div class="locations-search-wrap">
           <div class="locations-search-box">
-            <svg class="locations-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="search" id="location-search" class="locations-search-input" placeholder="Search venue, city, or style..." aria-label="Search locations">
-            <button type="button" id="location-search-clear" class="locations-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <svg class="locations-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="location-search" class="locations-search-input" placeholder="Search venue or city..." aria-label="Search locations">
+            <button type="button" id="location-search-clear" class="locations-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
           <button type="button" id="map-toggle" class="map-toggle-btn" aria-label="Toggle interactive map view">
-            <span class="map-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
-            <span class="map-toggle-text">Explore On Map</span>
+            <span class="map-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></span>
+            <span class="map-toggle-text">Map</span>
           </button>
         </div>
 
-      </div>
-
-      <!-- Quick Search Suggestions Chips -->
-      <div class="container locations-chips-container">
-        <span class="locations-chips-label">Popular:</span>
-        <div class="locations-chips" id="locations-chips">
-          <button type="button" class="chip-btn" data-query="Casa Loma">Casa Loma</button>
-          <button type="button" class="chip-btn" data-query="Distillery">Distillery District</button>
-          <button type="button" class="chip-btn" data-query="Mint Room">Mint Room</button>
-          <button type="button" class="chip-btn" data-query="Scarborough Bluffs">Scarborough Bluffs</button>
-          <button type="button" class="chip-btn" data-query="Brick Works">Brick Works</button>
-          <button type="button" class="chip-btn" data-query="High Park">High Park</button>
-        </div>
       </div>
     </div>
 
@@ -168,31 +153,22 @@
       <!-- Interactive Leaflet Map (Collapsible) -->
       <section id="locations-map-wrap" class="locations-map-wrap" hidden aria-label="Interactive map of all locations">
         <div class="locations-map-header">
-          <div>
-            <h3 class="locations-map-title">Interactive Photography Map</h3>
-            <p class="locations-map-subtitle">Click any marker to preview the venue photo and get directions.</p>
-          </div>
-          <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close Map"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Close Map</span></button>
+          <h3 class="locations-map-title">Photography Locations Map</h3>
+          <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close Map"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Close</span></button>
         </div>
         <div id="locations-map" role="application" aria-label="Interactive map of Toronto &amp; GTA shooting locations"></div>
         <div class="locations-map__legend" aria-hidden="true">
-          <span><span class="locations-map__swatch locations-map__swatch--indoor"></span>Indoor Lofts</span>
-          <span><span class="locations-map__swatch locations-map__swatch--both"></span>Indoor &amp; Outdoor</span>
-          <span><span class="locations-map__swatch locations-map__swatch--outdoor"></span>Outdoor Parks</span>
+          <span><span class="locations-map__swatch locations-map__swatch--indoor"></span>Indoor</span>
+          <span><span class="locations-map__swatch locations-map__swatch--both"></span>Both</span>
+          <span><span class="locations-map__swatch locations-map__swatch--outdoor"></span>Outdoor</span>
         </div>
       </section>
 
-      <!-- Visual Cards Section (Immediately Visible Below Controls) -->
+      <!-- Visual Cards Section -->
       <section class="locations-cards-section" id="venues-grid-section" aria-label="Location Venue Cards">
-        <div class="locations-grid-header">
-          <div>
-            <h2 class="locations-grid-title">Curated Shooting Locations</h2>
-            <p class="locations-grid-sub">Handpicked by Dylan for flattering natural light and timeless portraits.</p>
-          </div>
-          <div class="locations-grid-meta">
-            <span id="locations-count-badge" class="locations-count-badge">Loading venues…</span>
-            <button type="button" id="locations-inline-reset" class="locations-inline-reset" hidden>Clear Filter</button>
-          </div>
+        <div class="locations-grid-bar">
+          <span id="locations-count-badge" class="locations-count-badge">Loading venues…</span>
+          <button type="button" id="locations-inline-reset" class="locations-inline-reset" hidden>Clear Filter</button>
         </div>
 
         <div id="locations-root"></div>
@@ -201,46 +177,43 @@
         <!-- Pagination / Load More Bar -->
         <div class="locations-pagination-wrap" id="locations-pagination" hidden>
           <div class="pagination-progress">
-            <div class="pagination-progress-bar" id="pagination-progress-bar" style="width: 18%;"></div>
+            <div class="pagination-progress-bar" id="pagination-progress-bar" style="width: 24%;"></div>
           </div>
-          <p class="pagination-status" id="pagination-status">Showing 18 of 102 locations</p>
+          <p class="pagination-status" id="pagination-status">Showing 24 of 102 locations</p>
           <div class="pagination-actions">
             <button type="button" id="load-more-btn" class="pagination-btn pagination-btn--primary">
-              <span>Show 18 More Venues</span>
+              <span>Show More</span>
               <span class="pagination-btn-arrow">&darr;</span>
             </button>
             <button type="button" id="show-all-btn" class="pagination-btn pagination-btn--secondary">
-              <span>Show All 102 Venues</span>
+              <span>Show All (102)</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 3-Column Quick Venue Index (Collapsible Reference List Below Photo Grid) -->
+      <!-- Compact A-Z Venue Index (Collapsible) -->
       <section class="cf-directory-section" aria-label="Quick Venue Directory">
         <div class="cf-directory-header">
           <div class="cf-directory-header-content">
-            <span class="cf-directory-eyebrow">Complete Index</span>
-            <h2 class="cf-directory-title">Quick A–Z Venue List</h2>
-            <p class="cf-directory-subtitle">Click any location name to jump directly to its photo card and details.</p>
+            <h2 class="cf-directory-title">A–Z Venue Index</h2>
+            <p class="cf-directory-subtitle">Jump directly to any location card.</p>
           </div>
           <button type="button" id="cf-directory-toggle" class="cf-directory-toggle-btn" aria-expanded="false" aria-controls="cf-directory-grid">
-            <span id="cf-toggle-label">View Full A–Z Index (102 Venues)</span>
+            <span id="cf-toggle-label">View A–Z Index (102)</span>
             <span class="cf-toggle-arrow" aria-hidden="true">▼</span>
           </button>
         </div>
 
         <div class="cf-directory-grid is-collapsed" id="cf-directory-grid">
-          <!-- Column 1: Indoor -->
           <div class="cf-dir-col">
             <h3 class="cf-dir-col__title">
-              <span>Indoor Venues</span>
+              <span>Indoor</span>
               <span id="dir-indoor-count" class="cf-dir-col__count">0</span>
             </h3>
             <ul id="dir-indoor-list" class="cf-dir-list" aria-label="Indoor locations list"></ul>
           </div>
 
-          <!-- Column 2: Indoor & Outdoor -->
           <div class="cf-dir-col">
             <h3 class="cf-dir-col__title">
               <span>Indoor &amp; Outdoor</span>
@@ -249,82 +222,14 @@
             <ul id="dir-both-list" class="cf-dir-list" aria-label="Indoor and outdoor locations list"></ul>
           </div>
 
-          <!-- Column 3: Outdoor -->
           <div class="cf-dir-col">
             <h3 class="cf-dir-col__title">
-              <span>Outdoor Sanctuaries</span>
+              <span>Outdoor</span>
               <span id="dir-outdoor-count" class="cf-dir-col__count">0</span>
             </h3>
             <ul id="dir-outdoor-list" class="cf-dir-list" aria-label="Outdoor locations list"></ul>
           </div>
         </div>
-      </section>
-
-      <!-- Client E-Shoot Planning Guide & FAQ -->
-      <section class="locations-guide-section" aria-label="Engagement Shoot Planning Guide">
-        <div class="guide-box">
-          <div class="guide-header">
-            <span class="cf-directory-eyebrow">Client Advice</span>
-            <h2 class="guide-title">How We Plan Your Engagement Shoot</h2>
-            <p class="lede" style="font-size: 0.95rem;">
-              Planning an engagement session is an intimate collaboration. Here is how Dylan Photography guides every couple to ensure effortless, stress-free portraits.
-            </p>
-          </div>
-
-          <div class="guide-grid">
-            <div class="guide-card">
-              <div class="guide-card__icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              </div>
-              <h3 class="guide-card__title">Permits &amp; Paperwork</h3>
-              <p class="guide-card__desc">
-                Many iconic Toronto heritage sites and conservatories require commercial photography permits (typically $150–$400). Dylan assists you with permit applications, booking windows, and timing.
-              </p>
-            </div>
-
-            <div class="guide-card">
-              <div class="guide-card__icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-              </div>
-              <h3 class="guide-card__title">Golden Hour Timing</h3>
-              <p class="guide-card__desc">
-                Outdoor sessions are specifically scheduled 90 minutes before sunset to capture that romantic, cinematic amber glow. Indoor lofts are planned for soft, diffused mid-day natural light.
-              </p>
-            </div>
-
-            <div class="guide-card">
-              <div class="guide-card__icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"></path></svg>
-              </div>
-              <h3 class="guide-card__title">Rain-Safe Contingencies</h3>
-              <p class="guide-card__desc">
-                Ontario weather can be unpredictable. For every outdoor booking, we either coordinate a rain-safe indoor studio backup (like Mint Room or Preto Loft) or reschedule without penalty.
-              </p>
-            </div>
-
-            <div class="guide-card">
-              <div class="guide-card__icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              </div>
-              <h3 class="guide-card__title">Wardrobe &amp; Styling</h3>
-              <p class="guide-card__desc">
-                We recommend two contrasting outfits: one formal editorial look (evening gown or tailored suit) followed by a relaxed, movement-friendly attire that complements your venue's color palette.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pre-Footer CTA Strip -->
-      <section class="locations-cta-strip">
-        <h2>Have a Dream Location in Mind?</h2>
-        <p>
-          Whether you want to climb the cliffs of Dundas Peak, stroll the cobblestones of the Distillery District, or rent a private Parisian loft, let’s design your unforgettable shoot.
-        </p>
-        <a href="../contact/" class="locations-cta-btn">
-          <span>Start a Conversation</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
       </section>
 
     </div>
@@ -446,13 +351,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/footer-parallax.js?v=53" defer></script>
-  <script src="../assets/js/nav.js?v=62" defer></script>
+  <script src="../assets/js/nav.js?v=64" defer></script>
   <script src="../assets/js/luxury-motion.js?v=53" defer></script>
 
   <!-- Leaflet map CDN -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
           crossorigin="" defer></script>
-  <script src="../assets/js/locations.js?v=61" defer></script>
+  <script src="../assets/js/locations.js?v=66" defer></script>
 </body>
 </html>

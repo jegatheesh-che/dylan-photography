@@ -7,7 +7,7 @@
   'use strict';
 
   const DATA_URL = '../assets/data/locations.json';
-  const PAGE_CHUNK = 18;
+  const PAGE_CHUNK = 24;
 
   let allLocations = [];
   let activeFilter = 'all';
@@ -244,8 +244,8 @@
         dom.dirToggle.setAttribute('aria-expanded', !isCollapsed);
         if (dom.dirToggleLabel) {
           dom.dirToggleLabel.textContent = isCollapsed 
-            ? `View Full A–Z Index (${allLocations.length} Venues)` 
-            : `Collapse Index (Show Less)`;
+            ? `View A–Z Index (${allLocations.length})` 
+            : `Hide A–Z Index`;
         }
         if (arrow) {
           arrow.textContent = isCollapsed ? '▼' : '▲';
@@ -341,7 +341,7 @@
         const city = cityMatch ? cityMatch[0] : 'GTA';
 
         li.innerHTML = `
-          <a href="#${loc.slug}" class="cf-dir-link" data-jump="${loc.slug}">${escapeHtml(loc.name)}</a>
+          <a href="./venue/?id=${loc.slug}" class="cf-dir-link" title="View ${escapeAttr(loc.name)} guide & photos">${escapeHtml(loc.name)}</a>
           <span class="cf-dir-badge">${city}</span>
         `;
         container.appendChild(li);
@@ -374,10 +374,7 @@
     card.id = loc.slug;
 
     const badgeClass = loc.category === 'indoor' ? 'setting-badge--indoor' : (loc.category === 'both' ? 'setting-badge--both' : 'setting-badge--outdoor');
-    const badgeText = loc.category === 'indoor' ? 'Indoor' : (loc.category === 'both' ? 'Indoor & Outdoor' : 'Outdoor');
-
-    const tags = (loc.description || '').split(/\s*\|\s*/).filter(Boolean);
-    const traitsText = tags.slice(0, 3).map(escapeHtml).join(' \u00B7 ');
+    const badgeText = loc.category === 'indoor' ? 'Indoor' : (loc.category === 'both' ? 'Both' : 'Outdoor');
     const cityLabel = escapeHtml(extractCity(loc.address, loc.region));
 
     const mapsQuery = encodeURIComponent(`${loc.name} ${loc.address}`);
@@ -386,46 +383,49 @@
 
     const fallbackUrl = getFallbackImage(loc, 0);
 
+    const venueUrl = `./venue/?id=${loc.slug}`;
+
     card.innerHTML = `
-      <div class="location-card__media">
+      <a href="${venueUrl}" class="location-card__media" title="View ${escapeAttr(loc.name)} shoot guide & photos">
         <img
           src="${escapeAttr(loc.heroImage)}"
-          alt="${escapeAttr(loc.name)} wedding & engagement shoot location"
+          alt="${escapeAttr(loc.name)}"
           loading="lazy"
           class="location-card__img"
           onerror="this.onerror=null; this.src='${fallbackUrl}';"
         >
         <div class="location-card__overlay">
           <span class="setting-badge ${badgeClass}">${badgeText}</span>
-          <span class="location-card__region">${cityLabel}</span>
         </div>
-      </div>
+      </a>
 
       <div class="location-card__body">
-        <h3 class="location-card__name">${escapeHtml(loc.name)}</h3>
-
-        ${traitsText ? `<p class="location-card__traits">${traitsText}</p>` : ''}
+        <h3 class="location-card__name">
+          <a href="${venueUrl}" class="location-card__title-link" title="View ${escapeAttr(loc.name)} shoot guide & photos">
+            ${escapeHtml(loc.name)}
+          </a>
+        </h3>
 
         <div class="location-card__address">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          <span>${escapeHtml(loc.address)}</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>${cityLabel}</span>
         </div>
 
         <div class="location-card__actions">
-          <a href="${inquireUrl}" class="card-inquire-btn" title="Plan your wedding or engagement shoot here">
-            <span>Plan Shoot Here</span>
+          <a href="${venueUrl}" class="card-inquire-btn" title="View shoot guide & photos">
+            <span>View Guide</span>
             <span class="btn-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
           <div class="card-action-icons">
             ${loc.website ? `
-              <a href="${escapeAttr(loc.website)}" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="Official Venue Website" aria-label="Official Website">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <a href="${escapeAttr(loc.website)}" target="_blank" rel="noopener noreferrer" class="card-icon-link" title="Venue Website" aria-label="Website">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
               </a>
             ` : ''}
 
-            <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="card-icon-link card-icon-link--map" title="Get Directions on Google Maps" aria-label="Get Directions">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="card-icon-link card-icon-link--map" title="Directions" aria-label="Directions">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
             </a>
           </div>
         </div>
@@ -571,7 +571,7 @@
             <h4 class="map-popup-title">${escapeHtml(loc.name)}</h4>
             <p class="map-popup-address">${escapeHtml(loc.address)}</p>
             <div class="map-popup-actions">
-              <button type="button" class="map-popup-jump" onclick="window.__jumpToLocation('${loc.slug}')">View Details &darr;</button>
+              <a href="./venue/?id=${loc.slug}" class="map-popup-jump">View Guide &rarr;</a>
               <a href="${directionsUrl}" target="_blank" rel="noopener noreferrer" class="map-popup-dir">Directions &rarr;</a>
             </div>
           </div>
