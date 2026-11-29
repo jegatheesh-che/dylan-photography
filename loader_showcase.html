@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan Photography — Loading Animation Comparison</title>
+  <link rel="stylesheet" href="assets/css/theme.css?v=53">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #080c14;
+      color: #f7f6f2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .header-banner {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 3.5rem;
+    }
+
+    .header-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .header-banner h1 span {
+      color: #dfba73;
+      font-style: italic;
+    }
+
+    .header-banner p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.6;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .anim-card {
+      background: rgba(15, 21, 35, 0.75);
+      border: 1px solid rgba(229, 198, 144, 0.22);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .anim-card:hover {
+      border-color: rgba(229, 198, 144, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      background: rgba(229, 198, 144, 0.12);
+      color: #dfba73;
+      border: 1px solid rgba(229, 198, 144, 0.3);
+    }
+
+    .anim-stage {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    canvas.lottie-canvas {
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      max-height: 160px;
+    }
+
+    .anim-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .anim-desc {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    /* SVG Continuous Signature Stroke for Dylan Photography */
+    .dylan-sig-svg {
+      width: 100%;
+      max-width: 440px;
+      height: 120px;
+      overflow: visible;
+    }
+
+    .dylan-sig-path {
+      fill: none;
+      stroke: url(#gold-metallic);
+      stroke-width: 3.5px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      animation: writeDylan 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .dylan-subtext {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      fill: rgba(229, 198, 144, 0.85);
+      opacity: 0;
+      animation: fadeSubtext 3.6s ease infinite;
+    }
+
+    @keyframes writeDylan {
+      0% {
+        stroke-dashoffset: 2400;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      82% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: -2400;
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeSubtext {
+      0%, 40% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      52%, 82% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <div class="badge">Animation Analysis & Implementation</div>
+    <h1>Cursive Handwriting <span>Loading Animations</span></h1>
+    <p>Analyzed from your Lottie link (<code>grOm4ZJsay.lottie</code>) — featuring continuous single-line handwriting with stroke trim-paths.</p>
+  </div>
+
+  <div class="grid-container">
+
+    <!-- Card 1: Exact User Lottie via Native DotLottie Engine -->
+    <div class="anim-card">
+      <span class="badge">Option A — Original Lottie</span>
+      <div class="anim-stage">
+        <canvas id="lottie-original" class="lottie-canvas"></canvas>
+      </div>
+      <div class="anim-title">Exact Original "loading" Cursive</div>
+      <p class="anim-desc">Plays your exact dotLottie file locally with zero CDN lag. Smooth 60fps coral-rose gradient ribbon stroke.</p>
+    </div>
+
+    <!-- Card 2: Custom Branded Dylan Photography Signature Animation -->
+    <div class="anim-card">
+      <span class="badge">Option B — Bespoke Brand Identity</span>
+      <div class="anim-stage">
+        <svg class="dylan-sig-svg" viewBox="0 0 520 160">
+          <defs>
+            <linearGradient id="gold-metallic" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9a7b38"/>
+              <stop offset="35%" stop-color="#dfba73"/>
+              <stop offset="70%" stop-color="#fff4d4"/>
+              <stop offset="100%" stop-color="#dfba73"/>
+            </linearGradient>
+            <linearGradient id="heart-red" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Entrance line coming from left -->
+          <path class="dylan-sig-path" d="
+            M 10 95 
+            L 100 95
+            C 115 95, 125 70, 130 50
+            C 135 30, 120 25, 110 35
+            C 98 47, 95 85, 115 105
+            C 130 120, 155 110, 160 85
+            C 165 60, 160 30, 175 30
+            C 185 30, 185 85, 195 95
+            C 205 105, 215 125, 205 140
+            C 195 152, 178 140, 190 120
+            C 200 102, 215 95, 225 95
+            C 235 95, 238 60, 245 40
+            C 252 20, 260 25, 258 45
+            C 255 70, 250 95, 265 95
+            C 275 95, 280 80, 288 80
+            C 298 80, 298 95, 308 95
+            C 318 95, 322 75, 330 75
+            C 338 75, 335 95, 345 95
+            C 355 95, 360 80, 368 80
+            C 378 80, 375 95, 385 95
+            C 395 95, 410 85, 418 68
+            C 426 50, 440 38, 452 48
+            C 462 58, 455 75, 442 90
+            C 430 102, 420 115, 415 125
+            C 410 135, 420 135, 435 125
+            C 450 112, 465 95, 480 95
+            L 510 95
+          "/>
+
+          <!-- PHOTOGRAPHY Subtext tracking in -->
+          <text x="250" y="132" class="dylan-subtext" text-anchor="middle">PHOTOGRAPHY</text>
+        </svg>
+      </div>
+      <div class="anim-title">Custom "Dylan" Signature Stroke</div>
+      <p class="anim-desc">Custom continuous handwriting stroke tracing Dylan with the signature flourish loop & tracking typography in luxury gold.</p>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { DotLottie } from 'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.83.2/+esm';
+
+    const canvas = document.getElementById('lottie-original');
+    if (canvas) {
+      new DotLottie({
+        canvas,
+        src: 'assets/anim/loading.lottie',
+        loop: true,
+        autoplay: true,
+        backgroundColor: 'transparent',
+        renderConfig: {
+          autoResize: true,
+          freezeOnOffscreen: true
+        },
+        layout: {
+          fit: 'contain'
+        }
+      });
+    }
+  </script>
+</body>
+</html>
