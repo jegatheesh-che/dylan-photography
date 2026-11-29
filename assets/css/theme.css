@@ -441,6 +441,27 @@ p {
   color: var(--gold);
   opacity: 1;
 }
+
+@media (max-width: 768px) {
+  .has-sliding-thumb .segmented-thumb {
+    display: none !important;
+  }
+  .has-sliding-thumb .filter-btn,
+  .has-sliding-thumb .review-chip,
+  .has-sliding-thumb .portfolio-filter-btn {
+    background: var(--bg-primary) !important;
+    border-color: var(--border-medium) !important;
+    box-shadow: 0 2px 6px rgba(15, 21, 35, 0.04) !important;
+  }
+  .has-sliding-thumb .filter-btn.is-active,
+  .has-sliding-thumb .review-chip.is-active,
+  .has-sliding-thumb .portfolio-filter-btn.is-active {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-ink) 100%) !important;
+    color: var(--ink-on-dark) !important;
+    border-color: var(--bg-ink) !important;
+    box-shadow: 0 6px 16px -4px rgba(15, 21, 35, 0.28) !important;
+  }
+}
 .link-underline::after {
   content: "";
   position: absolute;

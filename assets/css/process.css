@@ -556,11 +556,217 @@ body.process-page-body {
   box-shadow: 0 14px 32px -8px rgba(15, 21, 35, 0.22);
 }
 
+/* Sticky Mobile Phase Strip (Hidden on Desktop) */
+.process-phase-pills {
+  display: none;
+}
+
 @media (max-width: 960px) {
-  .process-timeline-spine,
-  .process-step__beacon { display: none; }
-  .process-step-row { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3.5rem; }
-  .process-step-row--reverse .process-step__content { order: 1; }
-  .process-step-row--reverse .process-step__number-wrap { order: 2; }
-  .process-number { font-size: clamp(7.5rem, 26vw, 12rem); }
+  .process-steps-section {
+    padding-top: 0;
+    padding-bottom: 3rem;
+    overflow-x: clip;
+  }
+
+  .process-phase-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(251, 249, 245, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.7rem 1rem;
+    margin: 0 0 1.35rem;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .process-phase-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .process-phase-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.85rem;
+    border: 1px solid var(--border-medium);
+    background: var(--bg-primary);
+    color: var(--ink-navy);
+    text-decoration: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+
+  .process-phase-pill .pill-num {
+    font-family: var(--ff-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-ink);
+  }
+
+  .process-phase-pill.is-active {
+    background: var(--bg-ink);
+    border-color: var(--bg-ink);
+    color: var(--ink-on-dark);
+  }
+
+  .process-phase-pill.is-active .pill-num {
+    color: var(--gold);
+  }
+
+  .process-steps-container {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  /* Keep the architectural vertical timeline spine visible on mobile (left rail) */
+  .process-timeline-spine {
+    display: block;
+    left: 32px;
+    top: 2rem;
+    bottom: 2rem;
+    width: 2px;
+    transform: none;
+  }
+
+  .process-step-row {
+    position: relative;
+    display: block;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 0 1.4rem 2.95rem;
+    scroll-margin-top: calc(var(--header-h) + 64px);
+  }
+
+  .process-step-row:last-child {
+    padding-bottom: 0.75rem;
+  }
+
+  .process-step__beacon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 17px;
+    top: 1.35rem;
+    right: auto;
+    bottom: auto;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    transform: translateX(-50%);
+    z-index: 4;
+  }
+
+  .beacon-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  .beacon-dot {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    border: 1.5px solid var(--border-medium);
+    box-shadow: 0 0 0 5px var(--bg-primary);
+  }
+
+  .beacon-dot::after {
+    content: attr(data-step);
+    font-family: var(--ff-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-navy);
+    line-height: 1;
+  }
+
+  .process-step__beacon.is-active .beacon-dot {
+    background-color: var(--bg-ink);
+    border-color: var(--gold-mid);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 5px var(--bg-primary), 0 6px 18px rgba(13, 20, 36, 0.16);
+  }
+
+  .process-step__beacon.is-active .beacon-dot::after {
+    color: var(--ink-on-dark);
+  }
+
+  .process-step__content {
+    position: relative;
+    background: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--gold-mid);
+    padding: 1.25rem 1.15rem 1.35rem;
+    text-align: left;
+  }
+
+  .process-step-row.is-active .process-step__content,
+  .process-step-row:has(.process-step__beacon.is-active) .process-step__content {
+    background: var(--bg-primary);
+    border-color: rgba(186, 152, 86, 0.45);
+    box-shadow: 0 10px 28px rgba(13, 20, 36, 0.05);
+  }
+
+  .process-step__tag,
+  .process-step__title {
+    padding-right: 3.6rem;
+  }
+
+  .process-step__title {
+    font-size: clamp(1.3rem, 5.2vw, 1.65rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .process-step__body p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .process-step__bullet-list {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    gap: 0.45rem;
+  }
+
+  .process-step-row--reverse .process-step__content { order: initial; }
+  .process-step-row--reverse .process-step__number-wrap { order: initial; }
+
+  /* Place the editorial masked numeral in the upper-right header of each step card */
+  .process-step__number-wrap {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.95rem;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    justify-content: flex-end;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .process-number {
+    font-size: 2.65rem;
+    line-height: 1.08;
+    padding-top: 0.1rem;
+    opacity: 0.88;
+  }
 }

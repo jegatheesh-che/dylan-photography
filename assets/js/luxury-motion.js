@@ -375,7 +375,7 @@
       const heroVideo = homeHero.querySelector('.hero__video');
       const heroCue = homeHero.querySelector('.hero__scroll-indicator');
 
-      if (heroVideo) {
+      if (heroVideo && window.matchMedia && window.matchMedia('(min-width: 768px)').matches) {
         gsap.fromTo(
           heroVideo,
           { scale: 1.04, yPercent: 0 },

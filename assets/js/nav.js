@@ -365,15 +365,15 @@
       document.body.appendChild(floatBtn);
     }
 
-    // Tuck floating WhatsApp pill gently when Footer WhatsApp section is on screen
-    const footerCta = document.querySelector('.footer-newsletter-section');
-    if (footerCta && 'IntersectionObserver' in window) {
+    // Tuck floating WhatsApp pill cleanly whenever Footer is on screen
+    const siteFooter = document.querySelector('#site-footer') || document.querySelector('.site-footer') || document.querySelector('.footer-newsletter-section');
+    if (siteFooter && 'IntersectionObserver' in window) {
       const footerIo = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           document.body.dataset.footerVisible = entry.isIntersecting ? 'true' : 'false';
         });
-      }, { threshold: 0.12 });
-      footerIo.observe(footerCta);
+      }, { threshold: 0.04 });
+      footerIo.observe(siteFooter);
     }
 
     // Smooth Lenis anchor scrolling
@@ -398,4 +398,154 @@
   } else {
     initWhatsApp();
   }
+})();
+
+/* ==========================================================================
+   Universal Mobile Horizontal Slide Controls Engine
+   ========================================================================== */
+(function () {
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function bindSlider(ctrlEl) {
+    if (!ctrlEl || ctrlEl.dataset.sliderBound === 'true') return;
+    const targetSel = ctrlEl.getAttribute('data-slider-controls');
+    const track = targetSel ? document.querySelector(targetSel) : null;
+    if (!track) return;
+
+    ctrlEl.dataset.sliderBound = 'true';
+    const prevBtn = ctrlEl.querySelector('[data-slider-prev]');
+    const nextBtn = ctrlEl.querySelector('[data-slider-next]');
+    const dotsWrap = ctrlEl.querySelector('[data-slider-dots]');
+    const counterEl = ctrlEl.querySelector('[data-slider-counter]');
+    let lastCount = -1;
+
+    function getVisibleSlides() {
+      const sel = ctrlEl.getAttribute('data-slider-item') || ':scope > *';
+      return Array.from(track.querySelectorAll(sel)).filter((el) => {
+        return el.style.display !== 'none' && getComputedStyle(el).display !== 'none';
+      });
+    }
+
+    function getCurrentIndex(slides) {
+      if (!slides.length) return 0;
+      const trackRect = track.getBoundingClientRect();
+      const trackCenter = trackRect.left + track.clientWidth / 2;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, idx) => {
+        const r = slide.getBoundingClientRect();
+        const slideCenter = r.left + r.width / 2;
+        const dist = Math.abs(slideCenter - trackCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function buildDots(slides) {
+      if (!dotsWrap) return;
+      if (slides.length === lastCount) return;
+      lastCount = slides.length;
+      dotsWrap.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'mobile-slide-dot';
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.addEventListener('click', () => goTo(idx));
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function updateState(rebuild) {
+      const slides = getVisibleSlides();
+      if (rebuild) buildDots(slides);
+      const total = slides.length;
+      const idx = getCurrentIndex(slides);
+
+      if (counterEl) {
+        counterEl.textContent = total ? `${pad2(idx + 1)} / ${pad2(total)}` : '00 / 00';
+      }
+      if (dotsWrap) {
+        const dots = dotsWrap.querySelectorAll('.mobile-slide-dot');
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      }
+      if (prevBtn) prevBtn.disabled = idx <= 0 || total <= 1;
+      if (nextBtn) nextBtn.disabled = idx >= total - 1 || total <= 1;
+      ctrlEl.style.visibility = total <= 1 ? 'hidden' : 'visible';
+    }
+
+    function goTo(index) {
+      const slides = getVisibleSlides();
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(index, slides.length - 1));
+      const slide = slides[clamped];
+      const trackRect = track.getBoundingClientRect();
+      const slideRect = slide.getBoundingClientRect();
+      const relLeft = slideRect.left - trackRect.left + track.scrollLeft;
+      const targetLeft = Math.max(0, relLeft - (track.clientWidth - slideRect.width) / 2);
+      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const slides = getVisibleSlides();
+        goTo(getCurrentIndex(slides) - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const slides = getVisibleSlides();
+        goTo(getCurrentIndex(slides) + 1);
+      });
+    }
+
+    let scrollRaf = null;
+    track.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        updateState(false);
+      });
+    }, { passive: true });
+
+    if ('MutationObserver' in window) {
+      const mo = new MutationObserver(() => {
+        requestAnimationFrame(() => updateState(true));
+      });
+      mo.observe(track, { childList: true, attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
+    }
+
+    window.addEventListener('resize', () => updateState(false), { passive: true });
+    ctrlEl._refreshSlider = () => updateState(true);
+    updateState(true);
+  }
+
+  function initMobileSliders() {
+    document.querySelectorAll('[data-slider-controls]').forEach(bindSlider);
+  }
+
+  window.refreshMobileSliders = function (resetScroll) {
+    document.querySelectorAll('[data-slider-controls]').forEach((ctrl) => {
+      if (resetScroll) {
+        const targetSel = ctrl.getAttribute('data-slider-controls');
+        const track = targetSel ? document.querySelector(targetSel) : null;
+        if (track) track.scrollTo({ left: 0, behavior: 'auto' });
+      }
+      if (typeof ctrl._refreshSlider === 'function') ctrl._refreshSlider();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileSliders);
+  } else {
+    initMobileSliders();
+  }
+  document.addEventListener('films:rendered', () => {
+    setTimeout(() => window.refreshMobileSliders(true), 40);
+  });
 })();

@@ -34,9 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="../assets/css/theme.css?v=53">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=66">
-  <link rel="stylesheet" href="../assets/css/reviews.css?v=58">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=59">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=67">
+  <link rel="stylesheet" href="../assets/css/reviews.css?v=59">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -138,8 +138,8 @@
 
             <!-- Header: Avatar + Action Buttons -->
             <div class="social-profile-card__header">
-              <a href="https://www.google.com/maps/place/Dylan+Photography/@43.8154322,-79.325745,17z/data=!3m1!4b1!4m6!3m5!1s0x89d4d38959532689:0xe0c8ee5a3194a9e7!8m2!3d43.8154322!4d-79.325745" target="_blank" rel="noopener noreferrer" class="social-profile-card__avatar" title="Visit Google Profile">
-                <img src="../assets/img/dylan/sabrina.webp" alt="Dylan Photography Avatar">
+              <a href="https://www.google.com/maps/place/Dylan+Photography/@43.8154322,-79.325745,17z/data=!3m1!4b1!4m6!3m5!1s0x89d4d38959532689:0xe0c8ee5a3194a9e7!8m2!3d43.8154322!4d-79.325745" target="_blank" rel="noopener noreferrer" class="social-profile-card__avatar social-profile-card__avatar--logo" title="Visit Google Profile">
+                <img src="../assets/img/logo.webp" alt="Dylan Photography Logo">
               </a>
               <div class="social-profile-card__actions">
                 <a href="https://www.google.com/maps/place/Dylan+Photography/@43.8154322,-79.325745,17z/data=!3m1!4b1!4m6!3m5!1s0x89d4d38959532689:0xe0c8ee5a3194a9e7!8m2!3d43.8154322!4d-79.325745" target="_blank" rel="noopener noreferrer" class="social-action-btn social-action-btn--primary">
@@ -491,6 +491,19 @@
 
       </section>
 
+      <div class="mobile-slide-controls" data-slider-controls="#reviews-container" data-slider-item=".review-card">
+        <span class="mobile-slide-counter" data-slider-counter>01 / 09</span>
+        <div class="mobile-slide-dots" data-slider-dots aria-hidden="true"></div>
+        <div class="mobile-slide-btns">
+          <button type="button" class="mobile-slide-btn" data-slider-prev aria-label="Previous review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
+          </button>
+          <button type="button" class="mobile-slide-btn" data-slider-next aria-label="Next review">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+        </div>
+      </div>
+
       <!-- Closing Call To Action -->
       <section class="reviews-cta-banner fade-move">
         <h2 class="reviews-cta__title">Loved Working With <em>Dylan Photography</em>?</h2>
@@ -620,8 +633,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/footer-parallax.js?v=53" defer></script>
-  <script src="../assets/js/nav.js?v=66" defer></script>
-  <script src="../assets/js/luxury-motion.js?v=53" defer></script>
+  <script src="../assets/js/nav.js?v=67" defer></script>
+  <script src="../assets/js/luxury-motion.js?v=56" defer></script>
   <script>
     // Interactive Filter Chips
     (function () {
@@ -632,6 +645,9 @@
         chip.addEventListener('click', function () {
           chips.forEach(function (c) { c.classList.remove('is-active'); });
           chip.classList.add('is-active');
+          try {
+            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          } catch (err) {}
 
           var filter = chip.getAttribute('data-filter');
 
@@ -643,6 +659,10 @@
               card.style.display = 'none';
             }
           });
+
+          if (typeof window.refreshMobileSliders === 'function') {
+            window.refreshMobileSliders(true);
+          }
         });
       });
     })();

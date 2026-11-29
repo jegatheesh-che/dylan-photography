@@ -37,10 +37,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
   <link rel="preload" as="image" href="assets/video/education-poster.webp">
-  <link rel="stylesheet" href="assets/css/theme.css?v=58">
-  <link rel="stylesheet" href="assets/css/layout.css?v=66">
-  <link rel="stylesheet" href="assets/css/films.css?v=61">
-  <link rel="stylesheet" href="assets/css/home.css?v=59">
+  <link rel="stylesheet" href="assets/css/theme.css?v=59">
+  <link rel="stylesheet" href="assets/css/layout.css?v=67">
+  <link rel="stylesheet" href="assets/css/films.css?v=62">
+  <link rel="stylesheet" href="assets/css/home.css?v=60">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -142,6 +142,11 @@
           })();
         </script>
       </div>
+      <div class="hero__mobile-caption">
+        <span class="hero__mobile-eyebrow">Toronto &bull; Niagara &bull; Worldwide</span>
+        <p class="hero__mobile-headline">Timeless Weddings &amp; Cinema</p>
+        <a href="galleries/" class="hero__mobile-cta">Explore Portfolio &rarr;</a>
+      </div>
       <div class="hero__scroll-indicator" aria-hidden="true">
         <span class="hero__scroll-text">Scroll</span>
         <span class="hero__scroll-line"></span>
@@ -191,11 +196,24 @@
     <section class="featured container" aria-label="Featured films">
       <header class="featured__header fade-in">
         <h2 class="featured__title">Featured Films</h2>
+        <a href="cinematography-info/" class="featured__view-all">Cinema Craft &rarr;</a>
       </header>
-      <div class="featured__grid films-grid" data-films-grid data-films-limit="3">
+      <div class="featured__grid films-grid" id="home-films-grid" data-films-grid data-films-limit="3">
         <div class="film-skeleton"></div>
         <div class="film-skeleton"></div>
         <div class="film-skeleton"></div>
+      </div>
+      <div class="mobile-slide-controls" data-slider-controls="#home-films-grid" data-slider-item=".film-card">
+        <span class="mobile-slide-counter" data-slider-counter>01 / 03</span>
+        <div class="mobile-slide-dots" data-slider-dots aria-hidden="true"></div>
+        <div class="mobile-slide-btns">
+          <button type="button" class="mobile-slide-btn" data-slider-prev aria-label="Previous film">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
+          </button>
+          <button type="button" class="mobile-slide-btn" data-slider-next aria-label="Next film">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+          </button>
+        </div>
       </div>
       <p class="films-status" data-films-status aria-live="polite" hidden></p>
     </section>
@@ -229,7 +247,11 @@
 
         <!-- Bottom Half: PRACTICAL INFO / THE WEDDING EXPERIENCE (2-Column Editorial) -->
         <div class="museum-experience">
-          <div class="museum-experience__grid">
+          <h2 class="museum-experience__heading museum-experience__heading--mobile" aria-hidden="true">
+            <span class="title-row-1">THE WEDDING</span>
+            <span class="title-row-2">EXPERIENCE</span>
+          </h2>
+          <div class="museum-experience__grid" id="home-experience-grid">
 
             <!-- Left Experience Column -->
             <div class="museum-experience__col museum-experience__col--left">
@@ -299,6 +321,19 @@
 
             </div>
 
+          </div>
+
+          <div class="mobile-slide-controls" data-slider-controls="#home-experience-grid" data-slider-item=".museum-experience__col--left, .museum-experience__item">
+            <span class="mobile-slide-counter" data-slider-counter>01 / 03</span>
+            <div class="mobile-slide-dots" data-slider-dots aria-hidden="true"></div>
+            <div class="mobile-slide-btns">
+              <button type="button" class="mobile-slide-btn" data-slider-prev aria-label="Previous story card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
+              </button>
+              <button type="button" class="mobile-slide-btn" data-slider-next aria-label="Next story card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -443,8 +478,8 @@
 
           <!-- Profile Header (Avatar + Actions) -->
           <div class="social-google-card__header">
-            <a href="https://www.google.com/maps/place/Dylan+Photography/@43.8154322,-79.325745,17z/data=!3m1!4b1!4m6!3m5!1s0x89d4d38959532689:0xe0c8ee5a3194a9e7!8m2!3d43.8154322!4d-79.325745" target="_blank" rel="noopener noreferrer" class="social-google-card__avatar" title="Visit Dylan Photography Google Profile">
-              <img src="assets/img/dylan/sabrina.webp" alt="Dylan Photography Avatar" loading="lazy" decoding="async">
+            <a href="https://www.google.com/maps/place/Dylan+Photography/@43.8154322,-79.325745,17z/data=!3m1!4b1!4m6!3m5!1s0x89d4d38959532689:0xe0c8ee5a3194a9e7!8m2!3d43.8154322!4d-79.325745" target="_blank" rel="noopener noreferrer" class="social-google-card__avatar social-google-card__avatar--logo" title="Visit Dylan Photography Google Profile">
+              <img src="assets/img/logo.webp" alt="Dylan Photography Emblem" loading="lazy" decoding="async">
             </a>
 
             <div class="social-google-card__actions">
@@ -540,12 +575,12 @@
       <!-- Bottom Navy Area with 3 Cathedral Arch Cards -->
       <div class="arch-heritage__bottom-body">
         <div class="arch-heritage__container">
-          <div class="arch-heritage__grid">
+          <div class="arch-heritage__grid" id="home-arch-grid">
 
             <!-- Card 1: Cultural & Vedic Ceremonies -->
             <article class="arch-card">
               <div class="arch-card__portal">
-                <img src="assets/img/dylan/santhin_ai_santhin_wedding6_insta_for_santhininsta_final_i.webp" alt="Vedic wedding ritual by Dylan Photography" loading="lazy">
+                <img src="assets/img/dylan/1_insta_niru_.webp" alt="Vedic wedding ritual by Dylan Photography" loading="lazy">
               </div>
               <div class="arch-card__content">
                 <h3 class="arch-card__heading">SACRED CEREMONIES</h3>
@@ -562,7 +597,7 @@
             <!-- Card 2: Intimate Editorial Portraits -->
             <article class="arch-card arch-card--featured">
               <div class="arch-card__portal">
-                <img src="assets/img/dylan/sabrina.webp" alt="Bridal portrait by Dylan Photography" loading="lazy">
+                <img src="assets/img/dylan/rashi_sra1_main_insta_editi.webp" alt="Bridal portrait by Dylan Photography" loading="lazy">
               </div>
               <div class="arch-card__content">
                 <h3 class="arch-card__heading">INTIMATE PORTRAITS</h3>
@@ -579,7 +614,7 @@
             <!-- Card 3: Grand Celebrations & Sunset -->
             <article class="arch-card">
               <div class="arch-card__portal">
-                <img src="assets/img/dylan/our_wedding.webp" alt="Wedding celebration by Dylan Photography" loading="lazy">
+                <img src="assets/img/dylan/harveen_insta_2aiins_main_1topaz_insta.webp" alt="Wedding celebration by Dylan Photography" loading="lazy">
               </div>
               <div class="arch-card__content">
                 <h3 class="arch-card__heading">GRAND CELEBRATIONS</h3>
@@ -593,6 +628,20 @@
               </div>
             </article>
 
+          </div>
+
+          <!-- Mobile Slide Buttons & Counter for Cathedral Arch -->
+          <div class="mobile-slide-controls mobile-slide-controls--dark" data-slider-controls="#home-arch-grid" data-slider-item=".arch-card">
+            <span class="mobile-slide-counter" data-slider-counter>01 / 03</span>
+            <div class="mobile-slide-dots" data-slider-dots aria-hidden="true"></div>
+            <div class="mobile-slide-btns">
+              <button type="button" class="mobile-slide-btn" data-slider-prev aria-label="Previous heritage category">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
+              </button>
+              <button type="button" class="mobile-slide-btn" data-slider-next aria-label="Next heritage category">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+              </button>
+            </div>
           </div>
 
           <!-- Bottom Invitation CTA -->
@@ -777,9 +826,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/footer-parallax.js?v=55" defer></script>
-  <script src="assets/js/nav.js?v=66" defer></script>
-  <script src="assets/js/luxury-motion.js?v=55" defer></script>
-  <script src="assets/js/films.js?v=55" defer></script>
+  <script src="assets/js/nav.js?v=67" defer></script>
+  <script src="assets/js/luxury-motion.js?v=56" defer></script>
+  <script src="assets/js/films.js?v=56" defer></script>
 
   <!-- Gallery carousel: continuous seamless marquee flow + interactive arrows & dots -->
   <script>
@@ -825,7 +874,8 @@
       function promoteCarouselImages() {
         if (carouselImgsPromoted) return;
         carouselImgsPromoted = true;
-        allCarouselImgs.forEach((img) => {
+        // Promote only initial visible/nearby slides eagerly to preserve mobile bandwidth
+        allCarouselImgs.slice(0, 12).forEach((img) => {
           img.setAttribute('loading', 'eager');
           img.setAttribute('decoding', 'async');
         });

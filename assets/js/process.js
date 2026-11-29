@@ -38,61 +38,55 @@
     gsap.registerPlugin(ScrollTrigger);
 
     // =========================================================================
-    // 2. Hero Section Cinematic Entrance & Parallax
+    // 2. Hero Section Cinematic Entrance
     // =========================================================================
     const hero = document.querySelector('.process-hero');
-    const heroBg = document.querySelector('.process-hero__bg');
+    const heroPhoto = document.querySelector('.process-hero__photo-wrap');
     const heroEyebrow = document.querySelector('.process-hero__eyebrow');
-    const heroTitle = document.querySelector('.process-hero__title');
-    const heroLede = document.querySelector('.process-hero__lede');
+    const heroTitle = document.querySelector('.process-hero__spaced-title');
+    const heroCols = document.querySelector('.process-hero__columns');
     const scrollIndicator = document.querySelector('.process-hero__scroll-indicator');
 
-    if (hero && heroBg) {
-      // Parallax background depth
-      gsap.to(heroBg, {
-        yPercent: 28,
-        scale: 1.12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-
-      // Hero Timeline Entrance
+    if (hero) {
       const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
+      if (heroPhoto) {
+        heroTl.fromTo(heroPhoto,
+          { opacity: 0, y: 24, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out' },
+          0.05
+        );
+      }
+
       if (heroEyebrow) {
-        heroTl.fromTo(heroEyebrow, 
-          { opacity: 0, y: 30, letterSpacing: '0.12em' },
-          { opacity: 1, y: 0, letterSpacing: '0.28em', duration: 1.2 }, 
-          0.1
+        heroTl.fromTo(heroEyebrow,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.9 },
+          0.12
         );
       }
 
       if (heroTitle) {
         heroTl.fromTo(heroTitle,
-          { opacity: 0, y: 65, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: 'power3.out' },
-          0.3
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out' },
+          0.2
         );
       }
 
-      if (heroLede) {
-        heroTl.fromTo(heroLede,
-          { opacity: 0, y: 35 },
-          { opacity: 0.9, y: 0, duration: 1.2 },
-          0.5
+      if (heroCols) {
+        heroTl.fromTo(heroCols,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.95 },
+          0.32
         );
       }
 
       if (scrollIndicator) {
         heroTl.fromTo(scrollIndicator,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1 },
-          0.7
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.85 },
+          0.42
         );
       }
     }
@@ -201,58 +195,110 @@
         }
       }
 
+      const isMobileView = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
+      const phasePills = document.querySelectorAll('.process-phase-pill');
+
+      const activateStep = (rowIndex) => {
+        stepRows.forEach((r, i) => {
+          const b = r.querySelector('.process-step__beacon');
+          if (i === rowIndex) {
+            r.classList.add('is-active');
+            if (b) b.classList.add('is-active');
+          } else if (i > rowIndex && rowIndex >= 0) {
+            r.classList.remove('is-active');
+            if (b) b.classList.remove('is-active');
+          }
+        });
+        phasePills.forEach((pill, i) => {
+          const isCurrent = i === rowIndex;
+          pill.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            try { pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (err) {}
+          }
+        });
+      };
+
       // B. Editorial Content Staggered Entrance
       if (content) {
         const contentTl = gsap.timeline({
           scrollTrigger: {
             trigger: row,
-            start: 'top 75%',
+            start: isMobileView ? 'top 92%' : 'top 78%',
             toggleActions: 'play none none none'
           }
         });
 
         if (tag) {
           contentTl.fromTo(tag,
-            { opacity: 0, x: isReverse ? 35 : -35 },
-            { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' },
+            { opacity: 0, x: isMobileView ? 0 : (isReverse ? 28 : -28), y: isMobileView ? 12 : 0 },
+            { opacity: 1, x: 0, y: 0, duration: isMobileView ? 0.55 : 0.9, ease: 'power3.out' },
             0
           );
         }
 
         if (title) {
           contentTl.fromTo(title,
-            { opacity: 0, y: 35 },
-            { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' },
-            0.15
+            { opacity: 0, y: isMobileView ? 16 : 30 },
+            { opacity: 1, y: 0, duration: isMobileView ? 0.65 : 1.0, ease: 'power3.out' },
+            0.08
           );
         }
 
         if (paragraphs.length) {
           contentTl.fromTo(paragraphs,
-            { opacity: 0, y: 25 },
-            { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power2.out' },
-            0.3
+            { opacity: 0, y: isMobileView ? 14 : 22 },
+            { opacity: 1, y: 0, duration: isMobileView ? 0.6 : 0.9, stagger: 0.1, ease: 'power2.out' },
+            0.16
           );
         }
 
         if (bullets.length) {
           contentTl.fromTo(bullets,
-            { opacity: 0, x: isReverse ? 25 : -25 },
-            { opacity: 1, x: 0, duration: 0.8, stagger: 0.12, ease: 'power2.out' },
-            0.55
+            { opacity: 0, x: isMobileView ? 0 : (isReverse ? 20 : -20), y: isMobileView ? 10 : 0 },
+            { opacity: 1, x: 0, y: 0, duration: isMobileView ? 0.5 : 0.75, stagger: 0.08, ease: 'power2.out' },
+            0.26
           );
         }
       }
 
-      // C. Milestone Beacon Illumination
+      // C. Milestone Beacon & Phase Pill Illumination
       if (beacon) {
+        const rowIndex = Array.prototype.indexOf.call(stepRows, row);
         ScrollTrigger.create({
           trigger: row,
-          start: 'top 60%',
-          onEnter: () => beacon.classList.add('is-active'),
-          onLeaveBack: () => beacon.classList.remove('is-active')
+          start: isMobileView ? 'top 70%' : 'top 60%',
+          end: 'bottom 45%',
+          onEnter: () => activateStep(rowIndex),
+          onEnterBack: () => activateStep(rowIndex),
+          onLeaveBack: () => {
+            if (rowIndex > 0) activateStep(rowIndex - 1);
+          }
         });
       }
+    });
+
+    // Interactive Step Navigation Pills (Mobile / Tablet Stepper)
+    const phaseNavPills = document.querySelectorAll('.process-phase-pill');
+    phaseNavPills.forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        const targetSelector = pill.getAttribute('href');
+        const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+        phaseNavPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+        if (targetEl) {
+          e.preventDefault();
+          const activeRowIndex = Array.prototype.indexOf.call(stepRows, targetEl);
+          stepRows.forEach((r, i) => {
+            r.classList.toggle('is-active', i === activeRowIndex);
+            const b = r.querySelector('.process-step__beacon');
+            if (b) b.classList.toggle('is-active', i <= activeRowIndex);
+          });
+          if (window._lenis) {
+            window._lenis.scrollTo(targetEl, { offset: -120 });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
     });
 
     // =========================================================================

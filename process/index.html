@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="../assets/css/theme.css?v=58">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=66">
-  <link rel="stylesheet" href="../assets/css/process.css?v=66">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=59">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=67">
+  <link rel="stylesheet" href="../assets/css/process.css?v=67">
 </head>
 <body class="process-page-body">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -159,6 +159,14 @@
          2. Numbered Process Steps (01, 02, 03, 04) with Golden Timeline Spine
          ===================================================================== -->
     <section class="process-steps-section" aria-label="Step-by-step wedding journey">
+      <!-- Quick Step Navigation Strip (Mobile / Tablet Stepper) -->
+      <nav class="process-phase-pills" aria-label="Jump to process phase">
+        <a href="#step-01" class="process-phase-pill is-active"><span class="pill-num">01</span> Connection</a>
+        <a href="#step-02" class="process-phase-pill"><span class="pill-num">02</span> Vision</a>
+        <a href="#step-03" class="process-phase-pill"><span class="pill-num">03</span> Experience</a>
+        <a href="#step-04" class="process-phase-pill"><span class="pill-num">04</span> Forever</a>
+      </nav>
+
       <div class="process-steps-container">
 
         <!-- Central Glowing Timeline Spine -->
@@ -169,9 +177,9 @@
 
         <!-- Step 01: The First Connection -->
         <article class="process-step-row" id="step-01">
-          <div class="process-step__beacon" aria-hidden="true">
+          <div class="process-step__beacon is-active" aria-hidden="true">
             <span class="beacon-pulse"></span>
-            <span class="beacon-dot"></span>
+            <span class="beacon-dot" data-step="01"></span>
           </div>
 
           <div class="process-step__content">
@@ -198,7 +206,7 @@
         <article class="process-step-row process-step-row--reverse" id="step-02">
           <div class="process-step__beacon" aria-hidden="true">
             <span class="beacon-pulse"></span>
-            <span class="beacon-dot"></span>
+            <span class="beacon-dot" data-step="02"></span>
           </div>
 
           <div class="process-step__content">
@@ -225,7 +233,7 @@
         <article class="process-step-row" id="step-03">
           <div class="process-step__beacon" aria-hidden="true">
             <span class="beacon-pulse"></span>
-            <span class="beacon-dot"></span>
+            <span class="beacon-dot" data-step="03"></span>
           </div>
 
           <div class="process-step__content">
@@ -252,7 +260,7 @@
         <article class="process-step-row process-step-row--reverse" id="step-04">
           <div class="process-step__beacon" aria-hidden="true">
             <span class="beacon-pulse"></span>
-            <span class="beacon-dot"></span>
+            <span class="beacon-dot" data-step="04"></span>
           </div>
 
           <div class="process-step__content">
@@ -411,8 +419,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/footer-parallax.js?v=53" defer></script>
-  <script src="../assets/js/nav.js?v=66" defer></script>
-  <script src="../assets/js/luxury-motion.js?v=53" defer></script>
-  <script src="../assets/js/process.js?v=53" defer></script>
+  <script src="../assets/js/nav.js?v=67" defer></script>
+  <script src="../assets/js/luxury-motion.js?v=56" defer></script>
+  <script src="../assets/js/process.js?v=54" defer></script>
 </body>
 </html>

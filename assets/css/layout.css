@@ -620,7 +620,11 @@ body[data-menu-open="true"] .whatsapp-float,
 body[data-lightbox-open="true"] .whatsapp-float,
 body[data-footer-visible="true"] .whatsapp-float,
 body[data-menu-open="true"] .scroll-top-btn,
-body[data-lightbox-open="true"] .scroll-top-btn {
+body[data-menu-open="true"] .scroll-top-btn.is-visible,
+body[data-lightbox-open="true"] .scroll-top-btn,
+body[data-lightbox-open="true"] .scroll-top-btn.is-visible,
+body[data-footer-visible="true"] .scroll-top-btn,
+body[data-footer-visible="true"] .scroll-top-btn.is-visible {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
@@ -856,9 +860,33 @@ body[data-lightbox-open="true"] .scroll-top-btn {
 }
 
 @media (max-width: 580px) {
+  .footer-newsletter-section {
+    padding-top: 3rem;
+    padding-bottom: 4.5rem;
+  }
+  .footer-newsletter__title {
+    font-size: 1.75rem;
+  }
+  .footer-main-section {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+  .footer-main__container {
+    gap: 1.85rem;
+  }
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.25rem;
+  }
+  .footer-col--brand,
+  .footer-col--address {
+    grid-column: 1 / -1;
+  }
+  .footer-col__label {
+    margin-bottom: 0.45rem;
+  }
+  .footer-col__label--spaced {
+    margin-top: 0.9rem;
   }
   .footer-newsletter__pill-group {
     flex-direction: column;
@@ -1403,4 +1431,134 @@ main.page--hero {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   Editorial Mobile Slide Controls (Carousel Prev/Next + Counter + Dots)
+   ========================================================================== */
+
+.social-google-card__avatar--logo img,
+.social-profile-card__avatar--logo img {
+  object-fit: contain !important;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.mobile-slide-controls {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-slide-controls--dark {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-slide-counter {
+  font-family: var(--ff-serif);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  min-width: 48px;
+}
+
+.mobile-slide-controls--dark .mobile-slide-counter {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.mobile-slide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.mobile-slide-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(17, 22, 34, 0.22);
+  cursor: pointer;
+  transition: width 0.28s var(--ease-out), background-color 0.28s var(--ease-out);
+}
+
+.mobile-slide-dot.is-active {
+  width: 22px;
+  background: var(--gold-ink);
+}
+
+.mobile-slide-controls--dark .mobile-slide-dot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.mobile-slide-controls--dark .mobile-slide-dot.is-active {
+  background: var(--gold);
+}
+
+.mobile-slide-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mobile-slide-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 21, 35, 0.06);
+  transition: background-color 0.2s var(--ease-out),
+              border-color 0.2s var(--ease-out),
+              color 0.2s var(--ease-out),
+              transform 0.15s var(--ease-out),
+              opacity 0.2s ease;
+}
+
+.mobile-slide-btn:active {
+  transform: scale(0.94);
+}
+
+.mobile-slide-btn:hover:not(:disabled) {
+  background: var(--bg-ink);
+  color: var(--gold-bright);
+  border-color: var(--bg-ink);
+}
+
+.mobile-slide-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mobile-slide-controls--dark .mobile-slide-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(229, 198, 144, 0.45);
+  color: #ffffff;
+}
+
+.mobile-slide-controls--dark .mobile-slide-btn:hover:not(:disabled),
+.mobile-slide-controls--dark .mobile-slide-btn:active:not(:disabled) {
+  background: var(--gold);
+  color: var(--bg-ink);
+  border-color: var(--gold);
+}
+
+.mobile-slide-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
 }

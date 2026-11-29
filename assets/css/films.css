@@ -225,6 +225,65 @@
     max-width: none;
     margin-inline: 0;
   }
+  /* Horizontal swipeable cinema reel with slide controls on Home mobile showcase */
+  .featured .films-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 0.9rem;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .featured .films-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .featured .film-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+  }
+  .featured .film-card__trigger {
+    border-radius: 0;
+    box-shadow: 0 12px 28px -8px rgba(15, 21, 35, 0.16);
+  }
+  .featured .film-card__trigger::after {
+    content: "▶";
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 4;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 21, 35, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(229, 198, 144, 0.55);
+    color: var(--gold-bright);
+    font-size: 0.7rem;
+    display: grid;
+    place-items: center;
+    padding-left: 2px;
+  }
+  .featured .film-card__meta {
+    padding: 0.65rem 0 0;
+  }
+  .featured .film-card__title {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .featured .film-card__desc {
+    display: none;
+  }
+  .featured .mobile-slide-controls {
+    display: flex;
+  }
 }
 
 /* ==========================================================================
